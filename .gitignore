@@ -22,3 +22,8 @@ PLAN.md
 
 # Playwright MCP snapshots
 .playwright-mcp/
+
+# NexGate standby: generated build context and connection metadata
+runtime/scw-fallback/config/
+runtime/scw-fallback/state/
+state/
