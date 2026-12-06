@@ -777,6 +777,7 @@ fn execute_command(state: &Arc<AppState>, line: &str) -> Result<String> {
                     .get_mut(&alias)
                     .context("unknown model")?
                     .strategy = strategy;
+                Ok(())
             })?;
             Ok(format!("STRATEGY // {alias} = {}", strategy.as_str()))
         }
