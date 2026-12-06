@@ -1,0 +1,355 @@
+{
+  "schema_version": 1,
+  "source_commit": "5cc27acd017e7c0712218d05c38ac7f36de79166",
+  "command": [
+    "/usr/local/bin/python3",
+    "/mnt/agents/work/nexgate/scripts/benchmark/local_gateway_benchmark.py",
+    "--rust-binary",
+    "/tmp/nexgate-bench-target/release/nexgate",
+    "--litellm",
+    "/tmp/nexgate-bench-venv/bin/litellm",
+    "--output",
+    "/tmp/nexgate-bench-full-5cc27ac.json",
+    "--work-dir",
+    "/tmp/nexgate-benchmark-full-5cc27ac",
+    "--source-commit",
+    "5cc27acd017e7c0712218d05c38ac7f36de79166",
+    "--scale",
+    "1",
+    "--memory-streams",
+    "10000",
+    "--cancelled-streams",
+    "500"
+  ],
+  "started_utc": "2026-12-06T20:38:22Z",
+  "fixture": {
+    "mock": "local-threaded-openai",
+    "payload": {
+      "model": "local",
+      "messages": [
+        {
+          "role": "user",
+          "content": "benchmark-fixed-input"
+        }
+      ],
+      "max_tokens": 16,
+      "temperature": 0
+    },
+    "response_body_bytes": 262,
+    "stream_chunks": 12,
+    "stream_delay_ms": 2,
+    "memory_stream_chunks": 4,
+    "memory_stream_delay_ms": 0,
+    "cancellation_stream_chunks": 100,
+    "cancellation_stream_delay_ms": 5
+  },
+  "host": {
+    "platform": "Linux-6.18.62-x86_64-with-glibc2.36",
+    "python": "3.12.12",
+    "cpu": "AMD EPYC",
+    "logical_cpus": 2,
+    "cgroup_cpu_max": "unavailable",
+    "cpu_governor": "unavailable"
+  },
+  "versions": {
+    "nexgate_sha256": "b43cc67781d40327f6bf066f536b90f19fe5afdbc2768f8b5491c70af3881a34",
+    "litellm": "1.100.1"
+  },
+  "scale": 1.0,
+  "gateways": {
+    "nexgate-rust": {
+      "startup_ms": 25.511027999982616,
+      "idle": {
+        "rss_kib": 6112,
+        "processes": 1
+      },
+      "nonstream": {
+        "1": {
+          "requests": 300,
+          "wall_ms": 70.30000500003553,
+          "rps": 4267.42501653945,
+          "mean_ms": 0.2276895133271258,
+          "p50_ms": 0.22711999986313458,
+          "p95_ms": 0.2615599998989637,
+          "p99_ms": 0.30601000003116496
+        },
+        "16": {
+          "requests": 1600,
+          "wall_ms": 398.72115599996505,
+          "rps": 4012.829457186215,
+          "mean_ms": 3.8492580331235615,
+          "p50_ms": 3.57874999986052,
+          "p95_ms": 7.153749999815773,
+          "p99_ms": 9.344059000113702
+        },
+        "64": {
+          "requests": 6400,
+          "wall_ms": 1992.6193710000462,
+          "rps": 3211.8527467631707,
+          "mean_ms": 18.598162507969178,
+          "p50_ms": 16.66025899999113,
+          "p95_ms": 35.89133800005584,
+          "p99_ms": 53.0983969999852
+        }
+      },
+      "streaming": {
+        "requests": 512,
+        "wall_ms": 902.7664760001244,
+        "rps": 567.1455615725915,
+        "mean_ms": 27.708858261719094,
+        "p50_ms": 27.123628000026656,
+        "p95_ms": 31.818187999988368,
+        "p99_ms": 36.58732799999598,
+        "headers_p50_ms": 0.7453000000623433,
+        "ttfb_p50_ms": 2.9602790000353707,
+        "ttfb_p95_ms": 5.626150000125563,
+        "inter_chunk_p50_ms": 1.9945049166570545
+      },
+      "memory_stream_test": {
+        "requests": 10000,
+        "before": {
+          "rss_kib": 10744,
+          "processes": 1
+        },
+        "after": {
+          "rss_kib": 10668,
+          "processes": 1
+        },
+        "rss_delta_kib": -76,
+        "peak": {
+          "samples": 20,
+          "peak_rss_kib": 10676,
+          "last_rss_kib": 10668
+        },
+        "throughput_rps": 1358.207437313539,
+        "upstream": {
+          "in_flight": 0,
+          "max_in_flight": 50,
+          "completed_streams": 11024,
+          "cancelled_streams": 0
+        }
+      },
+      "cancelled_stream_test": {
+        "client_cancellations": 500,
+        "first_chunk_latency": {
+          "requests": 500,
+          "wall_ms": 362.14454800006024,
+          "rps": 1380.6641650723313,
+          "mean_ms": 21.82455807199949,
+          "p50_ms": 21.81771799996568,
+          "p95_ms": 27.30465800004822,
+          "p99_ms": 30.128687999877002
+        },
+        "before": {
+          "rss_kib": 10668,
+          "processes": 1
+        },
+        "after": {
+          "rss_kib": 10680,
+          "processes": 1
+        },
+        "rss_delta_kib": 12,
+        "peak": {
+          "samples": 3,
+          "peak_rss_kib": 10680,
+          "last_rss_kib": 10680
+        },
+        "upstream_in_flight_after_stabilization": 0,
+        "upstream_cancelled_delta": 500,
+        "upstream_max_in_flight": 50
+      }
+    },
+    "litellm": {
+      "startup_ms": 5023.023280999951,
+      "idle": {
+        "rss_kib": 304832,
+        "processes": 1
+      },
+      "nonstream": {
+        "1": {
+          "requests": 300,
+          "wall_ms": 1312.6629820001199,
+          "rps": 228.54304883564745,
+          "mean_ms": 4.365241343331642,
+          "p50_ms": 4.193589999886171,
+          "p95_ms": 5.439758999955302,
+          "p99_ms": 6.646689000035622
+        },
+        "16": {
+          "requests": 1600,
+          "wall_ms": 6300.188833999982,
+          "rps": 253.96064184066083,
+          "mean_ms": 62.680895414382434,
+          "p50_ms": 60.138715999983106,
+          "p95_ms": 67.94975599996178,
+          "p99_ms": 129.36540300006527
+        },
+        "64": {
+          "requests": 6400,
+          "wall_ms": 26629.40040299986,
+          "rps": 240.33586574029752,
+          "mean_ms": 261.74523349593767,
+          "p50_ms": 228.24904599997353,
+          "p95_ms": 492.00999100003173,
+          "p99_ms": 513.242438999896
+        }
+      },
+      "streaming": {
+        "requests": 512,
+        "wall_ms": 5529.212940999969,
+        "rps": 92.5990743100959,
+        "mean_ms": 171.0789992402333,
+        "p50_ms": 161.60294099995554,
+        "p95_ms": 177.43919899999128,
+        "p99_ms": 449.5610339999985,
+        "headers_p50_ms": 157.31122999977742,
+        "ttfb_p50_ms": 157.37727099985932,
+        "ttfb_p95_ms": 173.2615490000171,
+        "inter_chunk_p50_ms": 0.35397750000735567
+      },
+      "memory_stream_test": {
+        "requests": 10000,
+        "before": {
+          "rss_kib": 349348,
+          "processes": 1
+        },
+        "after": {
+          "rss_kib": 349852,
+          "processes": 1
+        },
+        "rss_delta_kib": 504,
+        "peak": {
+          "samples": 318,
+          "peak_rss_kib": 350612,
+          "last_rss_kib": 349852
+        },
+        "throughput_rps": 125.7553320002656,
+        "upstream": {
+          "in_flight": 0,
+          "max_in_flight": 50,
+          "completed_streams": 21536,
+          "cancelled_streams": 500
+        }
+      },
+      "cancelled_stream_test": {
+        "client_cancellations": 500,
+        "first_chunk_latency": {
+          "requests": 500,
+          "wall_ms": 19610.380180999982,
+          "rps": 25.496701001464405,
+          "mean_ms": 1216.5899364240004,
+          "p50_ms": 1226.1283670000012,
+          "p95_ms": 1498.477241000046,
+          "p99_ms": 1630.6611630000134
+        },
+        "before": {
+          "rss_kib": 349852,
+          "processes": 1
+        },
+        "after": {
+          "rss_kib": 363152,
+          "processes": 1
+        },
+        "rss_delta_kib": 13300,
+        "peak": {
+          "samples": 79,
+          "peak_rss_kib": 363152,
+          "last_rss_kib": 363152
+        },
+        "upstream_in_flight_after_stabilization": 0,
+        "upstream_cancelled_delta": 2,
+        "upstream_max_in_flight": 50
+      }
+    }
+  },
+  "limitations": [
+    "Single local host; no real provider network or model inference.",
+    "Python threaded mock and Python load generator share the host CPUs.",
+    "RSS is Linux /proc VmRSS for the gateway process and descendants.",
+    "No allocator-count instrumentation; allocation counts are not measured.",
+    "One sequential run per case, not a multi-host statistical study."
+  ],
+  "direct": {
+    "nonstream": {
+      "1": {
+        "requests": 300,
+        "wall_ms": 41.78798799989636,
+        "rps": 7179.096538477614,
+        "mean_ms": 0.1337327233356215,
+        "p50_ms": 0.1206599999932223,
+        "p95_ms": 0.1748100000895647,
+        "p99_ms": 0.3130699999474018
+      },
+      "16": {
+        "requests": 1600,
+        "wall_ms": 306.17866199986565,
+        "rps": 5225.70707425948,
+        "mean_ms": 2.958323945626944,
+        "p50_ms": 2.7023090001421224,
+        "p95_ms": 5.635249999841108,
+        "p99_ms": 7.308409999950527
+      },
+      "64": {
+        "requests": 6400,
+        "wall_ms": 1781.7490239999643,
+        "rps": 3591.9761502841875,
+        "mean_ms": 15.901753211093066,
+        "p50_ms": 14.093320000029053,
+        "p95_ms": 29.926939000006314,
+        "p99_ms": 42.65560700014248
+      }
+    },
+    "streaming": {
+      "requests": 512,
+      "wall_ms": 929.4591450000098,
+      "rps": 550.8579938712579,
+      "mean_ms": 28.377792837896543,
+      "p50_ms": 27.99311800004034,
+      "p95_ms": 31.27489799999239,
+      "p99_ms": 33.294758000010916,
+      "headers_p50_ms": 0.9210000000621221,
+      "ttfb_p50_ms": 3.155090000063865,
+      "ttfb_p95_ms": 5.429960000128631,
+      "inter_chunk_p50_ms": 2.055118166670885
+    }
+  },
+  "nexgate_cache": {
+    "startup_ms": 25.56079900000441,
+    "idle": {
+      "rss_kib": 6216,
+      "processes": 1
+    },
+    "hit": {
+      "requests": 1000,
+      "wall_ms": 93.59413499987568,
+      "rps": 10684.430172909108,
+      "mean_ms": 0.08908800000108386,
+      "p50_ms": 0.08546000003661902,
+      "p95_ms": 0.10319000011804746,
+      "p99_ms": 0.1669700000093144
+    },
+    "unique_miss_and_fill": {
+      "requests": 4096,
+      "wall_ms": 1149.1822210000464,
+      "rps": 3564.2737288743997,
+      "mean_ms": 0.268830422852695,
+      "p50_ms": 0.2674289999049506,
+      "p95_ms": 0.35829000012199685,
+      "p99_ms": 0.41097000007539464
+    },
+    "configured_max_resident_bytes": 1048576,
+    "cached_response_accounting_bytes": 278,
+    "resident_after_fill": {
+      "rss_kib": 9368,
+      "processes": 1
+    },
+    "process_rss_during_fill": {
+      "samples": 6,
+      "peak_rss_kib": 9368,
+      "last_rss_kib": 9368
+    },
+    "note": "Cache hit/miss is a NexGate-only feature microbenchmark; LiteLLM cache remains disabled in the gateway comparison."
+  },
+  "status": "completed",
+  "finished_utc": "2026-12-06T20:41:29Z"
+}
