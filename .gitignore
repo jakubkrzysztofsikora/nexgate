@@ -27,3 +27,7 @@ PLAN.md
 runtime/scw-fallback/config/
 runtime/scw-fallback/state/
 state/
+
+# Rust build output and local operator configuration
+/target/
+/nexgate.toml
