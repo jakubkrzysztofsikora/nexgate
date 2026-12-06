@@ -1,7 +1,6 @@
 use crate::config::{CacheConfig, Protocol};
 use bytes::Bytes;
 use lru::LruCache;
-use std::num::NonZeroUsize;
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
@@ -38,10 +37,12 @@ pub struct ResponseCache {
 
 impl ResponseCache {
     pub fn new(config: &CacheConfig) -> Self {
-        let capacity = NonZeroUsize::new(config.max_bytes.max(1)).unwrap_or(NonZeroUsize::MIN);
         Self {
             inner: Mutex::new(Inner {
-                entries: LruCache::new(capacity),
+                // The budget is bytes, not entry count. An unbounded LRU avoids
+                // preallocating max_bytes hash-table slots at process startup;
+                // put() still enforces the hard byte ceiling on every insert.
+                entries: LruCache::unbounded(),
                 bytes: 0,
                 hits: 0,
                 misses: 0,
