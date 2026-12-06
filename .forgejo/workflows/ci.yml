@@ -1,0 +1,113 @@
+name: local-ci
+
+# Deliberately no pull_request trigger: this runner can reach the private
+# tailnet. Only trusted repository writers can start these jobs.
+on:
+  push:
+    branches: [main, rust-local-first]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexgate-ci-${{ forgejo.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: never
+  CARGO_REGISTRIES_NEXGATE_TOKEN: ${{ secrets.NEXGATE_CARGO_PROXY_TOKEN }}
+  HTTP_PROXY: ${{ secrets.NEXGATE_PACKAGE_HTTP_PROXY }}
+  HTTPS_PROXY: ${{ secrets.NEXGATE_PACKAGE_HTTPS_PROXY }}
+  NO_PROXY: ${{ vars.NEXGATE_PACKAGE_NO_PROXY || '127.0.0.1,localhost' }}
+
+jobs:
+  rust:
+    runs-on: ${{ vars.NEXGATE_CI_RUNNER_LABEL || 'nexgate-ci' }}
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: https://data.forgejo.org/actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
+
+      - name: Configure isolated Cargo package proxy
+        env:
+          NEXGATE_CARGO_PROXY_URL: ${{ vars.NEXGATE_CARGO_PROXY_URL }}
+          NEXGATE_PACKAGE_PROXY_ALLOW_HTTP: ${{ vars.NEXGATE_PACKAGE_PROXY_ALLOW_HTTP }}
+        run: bash scripts/ci/package-proxy.sh
+
+      - name: Verify Rust and audit locked dependencies
+        run: bash scripts/ci/verify-rust.sh
+
+      - name: Build release archive and source SBOM
+        env:
+          HTTP_PROXY: ${{ secrets.NEXGATE_PACKAGE_HTTP_PROXY }}
+          HTTPS_PROXY: ${{ secrets.NEXGATE_PACKAGE_HTTPS_PROXY }}
+        run: bash scripts/ci/build-release.sh
+
+      - name: Retain unpublished deployment evidence
+        uses: https://code.forgejo.org/forgejo/upload-artifact@c627f11c44691ffba79e195f1548910c588a35c3 # v3.6.0, Forgejo-compatible
+        with:
+          name: nexgate-${{ forgejo.sha }}
+          path: |
+            dist/*.tar.gz
+            dist/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 7
+
+  legacy-feed-check:
+    runs-on: ${{ vars.NEXGATE_CI_RUNNER_LABEL || 'nexgate-ci' }}
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: https://data.forgejo.org/actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
+        with:
+          fetch-depth: 0
+
+      - name: Sync locked Python validation tools through optional proxy
+        env:
+          NEXGATE_PYPI_INDEX_URL: ${{ secrets.NEXGATE_PYPI_INDEX_URL }}
+          HTTP_PROXY: ${{ secrets.NEXGATE_PACKAGE_HTTP_PROXY }}
+          HTTPS_PROXY: ${{ secrets.NEXGATE_PACKAGE_HTTPS_PROXY }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$NEXGATE_PYPI_INDEX_URL" ]]; then
+            export UV_INDEX_URL="$NEXGATE_PYPI_INDEX_URL"
+            export PIP_INDEX_URL="$NEXGATE_PYPI_INDEX_URL"
+          fi
+          uv sync --locked --group dev
+
+      - name: Compile legacy Python sources without live services
+        run: uv run python -m compileall -q demo gateway scripts config
+
+  supply-core:
+    runs-on: ${{ vars.NEXGATE_CI_RUNNER_LABEL || 'nexgate-ci' }}
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: https://data.forgejo.org/actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
+        with:
+          fetch-depth: 0
+
+      - name: Scan tracked content and reachable history for secrets
+        env:
+          HTTP_PROXY: ${{ secrets.NEXGATE_PACKAGE_HTTP_PROXY }}
+          HTTPS_PROXY: ${{ secrets.NEXGATE_PACKAGE_HTTPS_PROXY }}
+        run: bash scripts/secret-scan.sh all
+
+      - name: Install or select verified supply-core
+        id: supply-core
+        env:
+          SUPPLY_CORE_BIN: ${{ vars.SUPPLY_CORE_BIN }}
+          SUPPLY_CORE_DOWNLOAD_URL: ${{ vars.SUPPLY_CORE_DOWNLOAD_URL }}
+          SUPPLY_CORE_SHA256: ${{ vars.SUPPLY_CORE_SHA256 }}
+          HTTP_PROXY: ${{ secrets.NEXGATE_PACKAGE_HTTP_PROXY }}
+          HTTPS_PROXY: ${{ secrets.NEXGATE_PACKAGE_HTTPS_PROXY }}
+        run: bash scripts/ci/supply-core-install.sh
+
+      - name: Scan changed workflow and container pins
+        env:
+          SUPPLY_CORE_BIN: ${{ steps.supply-core.outputs.bin }}
+          EVENT_NAME: ${{ forgejo.event_name }}
+          EVENT_BEFORE: ${{ forgejo.event.before }}
+          PR_BASE_SHA: ${{ forgejo.event.pull_request.base.sha }}
+        run: bash scripts/ci/supply-core-scan.sh

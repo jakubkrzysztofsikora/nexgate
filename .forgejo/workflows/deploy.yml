@@ -1,0 +1,101 @@
+name: deploy-local-tailnet
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type deploy-nexgate to replace the local user service
+        required: true
+        type: string
+      commit:
+        description: Optional full 40-character commit SHA to deploy
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexgate-local-deployment
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: never
+  CARGO_REGISTRIES_NEXGATE_TOKEN: ${{ secrets.NEXGATE_CARGO_PROXY_TOKEN }}
+  HTTP_PROXY: ${{ secrets.NEXGATE_PACKAGE_HTTP_PROXY }}
+  HTTPS_PROXY: ${{ secrets.NEXGATE_PACKAGE_HTTPS_PROXY }}
+  NO_PROXY: ${{ vars.NEXGATE_PACKAGE_NO_PROXY || '127.0.0.1,localhost' }}
+
+jobs:
+  deploy:
+    if: inputs.confirm == 'deploy-nexgate'
+    runs-on: ${{ vars.NEXGATE_DEPLOY_RUNNER_LABEL || 'nexgate-deploy' }}
+    environment: local-tailnet
+    timeout-minutes: 30
+    steps:
+      - name: Checkout selected commit
+        uses: https://data.forgejo.org/actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
+        with:
+          ref: ${{ inputs.commit }}
+          fetch-depth: 0
+
+      - name: Verify deployment gate and selected commit
+        env:
+          EXPECTED_COMMIT: ${{ inputs.commit }}
+          NEXGATE_DEPLOY_CONFIG: ${{ vars.NEXGATE_DEPLOY_CONFIG }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$EXPECTED_COMMIT" ]]; then
+            [[ "$EXPECTED_COMMIT" =~ ^[0-9a-fA-F]{40}$ ]] || {
+              echo "commit must be a full 40-character SHA" >&2
+              exit 1
+            }
+            [[ "$(git rev-parse HEAD)" == "${EXPECTED_COMMIT,,}" ]] || {
+              echo "checked out commit does not match the approved SHA" >&2
+              exit 1
+            }
+          fi
+          test -n "${NEXGATE_DEPLOY_CONFIG:-}" || {
+            echo "NEXGATE_DEPLOY_CONFIG repository variable is required" >&2
+            exit 1
+          }
+
+      - name: Configure isolated Cargo package proxy
+        env:
+          NEXGATE_CARGO_PROXY_URL: ${{ vars.NEXGATE_CARGO_PROXY_URL }}
+          NEXGATE_PACKAGE_PROXY_ALLOW_HTTP: ${{ vars.NEXGATE_PACKAGE_PROXY_ALLOW_HTTP }}
+        run: bash scripts/ci/package-proxy.sh
+
+      - name: Verify candidate and audit locked dependencies
+        run: bash scripts/ci/verify-rust.sh
+
+      - name: Scan candidate source and history for secrets
+        run: bash scripts/secret-scan.sh all
+
+      - name: Install or select verified supply-core
+        id: supply-core
+        env:
+          SUPPLY_CORE_BIN: ${{ vars.SUPPLY_CORE_BIN }}
+          SUPPLY_CORE_DOWNLOAD_URL: ${{ vars.SUPPLY_CORE_DOWNLOAD_URL }}
+          SUPPLY_CORE_SHA256: ${{ vars.SUPPLY_CORE_SHA256 }}
+        run: bash scripts/ci/supply-core-install.sh
+
+      - name: Scan all workflow pins and changed container pins
+        env:
+          SUPPLY_CORE_BIN: ${{ steps.supply-core.outputs.bin }}
+          EVENT_NAME: ${{ forgejo.event_name }}
+          EVENT_BEFORE: ${{ forgejo.event.before }}
+        run: bash scripts/ci/supply-core-scan.sh --all-actions
+
+      - name: Build candidate archive, checksum, and SBOM
+        id: package
+        run: bash scripts/ci/build-release.sh
+
+      - name: Atomically install and health-check local user service
+        env:
+          NEXGATE_DEPLOY_DIR: ${{ vars.NEXGATE_DEPLOY_DIR }}
+          NEXGATE_DEPLOY_CONFIG: ${{ vars.NEXGATE_DEPLOY_CONFIG }}
+          NEXGATE_DEPLOY_ENV_FILE: ${{ vars.NEXGATE_DEPLOY_ENV_FILE }}
+          NEXGATE_DEPLOY_SERVICE: ${{ vars.NEXGATE_DEPLOY_SERVICE }}
+          NEXGATE_DEPLOY_HEALTH_URL: ${{ vars.NEXGATE_DEPLOY_HEALTH_URL }}
+        run: bash deploy/install-local.sh "$PWD/dist/${{ steps.package.outputs.artifact }}"
