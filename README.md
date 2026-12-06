@@ -164,8 +164,12 @@ cargo clippy --all-targets --locked -- -D warnings
 ```
 
 Tests use local fake providers and require no external account or network API.
-No performance figures are claimed without a reproducible fixture; see the
-[benchmark contract](docs/RUST-MIGRATION.md#local-benchmark-contract).
+
+The [measured local benchmark](docs/BENCHMARK-LOCAL.md) records the exact
+commit, command, fixture, hardware and limitations. On that two-CPU fixture,
+NexGate achieved 13.4–18.7x LiteLLM's non-streaming throughput, 6.1x its
+streaming throughput, and 5.97 MiB vs 297.68 MiB idle RSS. These are local
+gateway-overhead results, not universal real-provider latency claims.
 
 For a private Tailnet installation, the [Forgejo Actions guide](docs/FORGEJO-ACTIONS.md)
 covers isolated Cargo/PyPI feed proxies, verified supply-core scans, SBOM evidence,

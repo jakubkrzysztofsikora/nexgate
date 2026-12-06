@@ -195,6 +195,11 @@ constant. Measure at least:
 No performance number belongs in the README until the exact command, fixture,
 hardware and commit are recorded with it.
 
+The first measured release is documented in [Local gateway benchmark](BENCHMARK-LOCAL.md),
+with [raw JSON results](BENCHMARK-LOCAL-2026-12-07.json) and the
+[repeatable harness](../scripts/benchmark/local_gateway_benchmark.py). It covers
+all metrics above except allocation counts, which remain uninstrumented.
+
 ## Current limits
 
 - No OpenAI↔Anthropic translation, Responses API, embeddings, audio, MCP, A2A,
