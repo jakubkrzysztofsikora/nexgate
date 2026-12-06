@@ -1,0 +1,66 @@
+# NexGate local-first configuration.
+# Copy to ~/.config/nexgate/config.toml or pass --config PATH.
+# Secrets are environment variable NAMES, never values.
+
+[server]
+host = "127.0.0.1"
+port = 4000
+token_env = "NEXGATE_TOKEN"
+max_body_bytes = 2097152
+max_response_bytes = 8388608
+request_timeout_secs = 120
+connect_timeout_secs = 10
+max_concurrent_requests = 64
+
+[cache]
+enabled = true
+max_bytes = 67108864
+max_entry_bytes = 1048576
+ttl_secs = 300
+
+# Local OpenAI-compatible example (Ollama, llama.cpp, vLLM).
+# OLLAMA_API_KEY=local is enough for servers that do not validate a key.
+[providers.ollama]
+enabled = true
+protocol = "openai"
+base_url = "http://127.0.0.1:11434/v1"
+api_key_env = "OLLAMA_API_KEY"
+
+# Remote providers require HTTPS. Enable only after setting OPENAI_API_KEY.
+[providers.openai]
+enabled = false
+protocol = "openai"
+base_url = "https://api.openai.com/v1"
+api_key_env = "OPENAI_API_KEY"
+
+[providers.anthropic]
+enabled = false
+protocol = "anthropic"
+base_url = "https://api.anthropic.com/v1"
+api_key_env = "ANTHROPIC_API_KEY"
+
+# Priority is an explicit ordered fallback chain. No hidden model substitution.
+[models.local-auto]
+enabled = true
+protocol = "openai"
+strategy = "priority"
+cache = true
+targets = ["ollama/qwen3"]
+
+# Enable after configuring OpenAI. This alias uses exact RAM cache for
+# non-streaming 200 responses and never caches streams or provider errors.
+[models.gpt-auto]
+enabled = false
+protocol = "openai"
+strategy = "priority"
+cache = true
+targets = ["openai/gpt-4o-mini"]
+
+# Native Anthropic endpoint: POST /v1/messages. Cross-protocol conversion is
+# intentionally outside the lightweight core.
+[models.claude-auto]
+enabled = false
+protocol = "anthropic"
+strategy = "priority"
+cache = true
+targets = ["anthropic/claude-sonnet-4-5"]
