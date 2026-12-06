@@ -36,7 +36,7 @@ does not hide cross-provider or cross-protocol substitutions.
 
 ## Quickstart
 
-Requires a Rust toolchain with Cargo 1.85 or newer.
+Requires a Rust toolchain with Cargo 1.88 or newer.
 
 ```bash
 cargo install --locked --path .
@@ -166,6 +166,10 @@ cargo clippy --all-targets --locked -- -D warnings
 Tests use local fake providers and require no external account or network API.
 No performance figures are claimed without a reproducible fixture; see the
 [benchmark contract](docs/RUST-MIGRATION.md#local-benchmark-contract).
+
+For a private Tailnet installation, the [Forgejo Actions guide](docs/FORGEJO-ACTIONS.md)
+covers isolated Cargo/PyPI feed proxies, verified supply-core scans, SBOM evidence,
+and the manually gated rootless deployment with automatic rollback.
 
 ## Legacy LiteLLM baseline
 

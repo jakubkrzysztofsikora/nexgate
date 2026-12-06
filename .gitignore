@@ -28,6 +28,7 @@ runtime/scw-fallback/config/
 runtime/scw-fallback/state/
 state/
 
-# Rust build output and local operator configuration
+# Rust build output, packaged artifacts, and local operator configuration
 /target/
+/dist/
 /nexgate.toml

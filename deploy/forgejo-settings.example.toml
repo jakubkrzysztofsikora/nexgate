@@ -1,0 +1,28 @@
+# Reference only. Copy values into Forgejo Actions settings; this file is not
+# consumed by automation. Keep real private paths and endpoints in Forgejo.
+
+[variables]
+NEXGATE_CI_RUNNER_LABEL = "nexgate-ci"
+NEXGATE_DEPLOY_RUNNER_LABEL = "nexgate-deploy"
+NEXGATE_DEPLOY_DIR = ""
+NEXGATE_DEPLOY_CONFIG = "/absolute/operator/path/config.toml"
+NEXGATE_DEPLOY_ENV_FILE = ""
+NEXGATE_DEPLOY_SERVICE = "nexgate.service"
+NEXGATE_DEPLOY_HEALTH_URL = "http://127.0.0.1:4000/healthz"
+
+# Example shape only: "sparse+https://packages.example.test/cargo/index/".
+NEXGATE_CARGO_PROXY_URL = ""
+NEXGATE_PACKAGE_PROXY_ALLOW_HTTP = "false"
+NEXGATE_PACKAGE_NO_PROXY = "127.0.0.1,localhost"
+
+# Prefer a runner-owned binary. A download requires its exact SHA-256.
+SUPPLY_CORE_BIN = ""
+SUPPLY_CORE_DOWNLOAD_URL = ""
+SUPPLY_CORE_SHA256 = ""
+
+[secrets]
+# Leave unset when the corresponding feed or proxy is public or disabled.
+NEXGATE_CARGO_PROXY_TOKEN = ""
+NEXGATE_PYPI_INDEX_URL = ""
+NEXGATE_PACKAGE_HTTP_PROXY = ""
+NEXGATE_PACKAGE_HTTPS_PROXY = ""

@@ -1,8 +1,9 @@
 # Dependency Policy
 
-The runtime gateway uses only the Python standard library. Development tools
-are pinned in `uv.lock` and changes to them require a review of their license,
-purpose, integrity, and current maintenance status.
+The Rust runtime gateway is pinned through `Cargo.lock`. Legacy Python runtime
+and development tools remain pinned in `uv.lock`. Changes to either graph require
+a review of each dependency's license, purpose, integrity, and current
+maintenance status. Forgejo CI audits the locked Rust graph with `cargo audit`.
 
 Before adding any direct or transitive dependency:
 
