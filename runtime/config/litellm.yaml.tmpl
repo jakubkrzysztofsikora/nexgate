@@ -922,6 +922,36 @@ model_list:
     supports_tool_choice: true
     supports_parallel_function_calling: true
     disable_background_health_check: true
+- model_name: qwen4-35b
+  litellm_params:
+    model: openai/qwen4-35b
+    api_base: os.environ/NEXGATE_QWEN4_MODAL_API_BASE
+    api_key: os.environ/NEXGATE_QWEN36_API_KEY
+    drop_params: true
+    max_tokens: 16384
+    timeout: 90
+    num_retries: 5
+  model_info:
+    context_window: 262144
+    supports_function_calling: true
+    supports_tool_choice: true
+    supports_parallel_function_calling: true
+    disable_background_health_check: true
+- model_name: circitron-defender
+  litellm_params:
+    model: openai/circitron-defender
+    api_base: os.environ/NEXGATE_DEFENDER_API_BASE
+    api_key: os.environ/DEFENDER_API_KEY
+    drop_params: true
+    max_tokens: 8192
+    timeout: 900
+    num_retries: 1
+  model_info:
+    context_window: 32768
+    supports_function_calling: true
+    supports_tool_choice: true
+    supports_parallel_function_calling: false
+    disable_background_health_check: true
 - model_name: qwen36-kaggle
   litellm_params:
     model: openai/qwen36-kaggle

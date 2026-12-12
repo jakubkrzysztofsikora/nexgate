@@ -1,0 +1,91 @@
+# NexGate local-first configuration.
+# Copy to ~/.config/nexgate/config.toml or pass --config PATH.
+# Secrets are environment variable NAMES, never values.
+
+[server]
+host = "127.0.0.1"
+# Additional bind addresses on the same port, e.g. a tailnet IP. Every address
+# is bound; the process fails to start if any single bind fails.
+extra_hosts = []
+port = 4000
+token_env = "NEXGATE_TOKEN"
+max_body_bytes = 2097152
+max_response_bytes = 8388608
+request_timeout_secs = 120
+# Per-read timeout for streaming responses; request_timeout_secs bounds only
+# non-streaming requests.
+stream_timeout_secs = 1800
+connect_timeout_secs = 10
+max_concurrent_requests = 64
+
+[cache]
+enabled = true
+max_bytes = 67108864
+max_entry_bytes = 1048576
+ttl_secs = 300
+
+# Local OpenAI-compatible example (Ollama, llama.cpp, vLLM).
+# OLLAMA_API_KEY=local is enough for servers that do not validate a key.
+[providers.ollama]
+enabled = true
+protocol = "openai"
+base_url = "http://127.0.0.1:11434/v1"
+api_key_env = "OLLAMA_API_KEY"
+
+# Remote providers require HTTPS. Enable only after setting OPENAI_API_KEY.
+[providers.openai]
+enabled = false
+protocol = "openai"
+base_url = "https://api.openai.com/v1"
+api_key_env = "OPENAI_API_KEY"
+# Header name -> environment variable holding its value. Values never appear
+# in this file.
+# header_env = { "CF-Access-Client-Id" = "CF_ACCESS_CLIENT_ID" }
+
+[providers.anthropic]
+enabled = false
+protocol = "anthropic"
+base_url = "https://api.anthropic.com/v1"
+api_key_env = "ANTHROPIC_API_KEY"
+
+# Priority is an explicit ordered fallback chain. No hidden model substitution.
+[models.local-auto]
+enabled = true
+protocol = "openai"
+strategy = "priority"
+cache = true
+targets = ["ollama/qwen3"]
+# Extra upstream statuses that advance the chain. 408/425/429/500/502/503/504
+# and network errors always do.
+fallback_statuses = []
+
+# Optional catalog metadata surfaced by GET /model/info.
+[models.local-auto.info]
+mode = "chat"
+max_input_tokens = 262144
+max_output_tokens = 16384
+supports_vision = false
+supports_reasoning = false
+supports_function_calling = true
+
+# Extra public names for an existing alias.
+[aliases]
+"local" = "local-auto"
+
+# Enable after configuring OpenAI. This alias uses exact RAM cache for
+# non-streaming 200 responses and never caches streams or provider errors.
+[models.gpt-auto]
+enabled = false
+protocol = "openai"
+strategy = "priority"
+cache = true
+targets = ["openai/gpt-4o-mini"]
+
+# Native Anthropic endpoint: POST /v1/messages. Cross-protocol conversion is
+# intentionally outside the lightweight core.
+[models.claude-auto]
+enabled = false
+protocol = "anthropic"
+strategy = "priority"
+cache = true
+targets = ["anthropic/claude-sonnet-4-5"]

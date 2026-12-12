@@ -1,46 +1,31 @@
 name: nexgate
 
 services:
-  litellm:
+  # The API is the Rust gateway, a host process under launchd
+  # (com.jakub.nexgate-rust). Containers reach it through this relay, which
+  # keeps the historical `litellm` network alias for research-agent.
+  gateway-relay:
+    image: alpine/socat
     restart: unless-stopped
-    build:
-      context: .
-      dockerfile: runtime/Dockerfile.litellm
-    command: ["--config=/app/config.yaml", "--host", "0.0.0.0", "--port", "4000"]
-    env_file: ${NEXGATE_ENV_FILE:-.env.nexgate.example}
-    environment:
-      DATABASE_URL: postgresql://nexgate:${POSTGRES_PASSWORD}@db:5432/nexgate
-      REDIS_HOST: redis
-      LITELLM_LOG: INFO
-      CCPROXY_ANTHROPIC_OAUTH_TOKEN_FILE: ${CCPROXY_ANTHROPIC_OAUTH_TOKEN_FILE:-}
+    entrypoint: ["socat"]
+    command: ["TCP-LISTEN:4000,fork,reuseaddr", "TCP:host.docker.internal:4000"]
+    networks:
+      default:
+        aliases:
+          - litellm
+
+  # Host processes reach Postgres through this loopback relay: the launchd
+  # Rust gateway's NEXGATE_DATABASE_URL points at 127.0.0.1:15432.
+  db-relay:
+    image: alpine/socat
+    restart: unless-stopped
+    entrypoint: ["socat"]
+    command: ["TCP-LISTEN:5432,fork,reuseaddr", "TCP:db:5432"]
     ports:
-      # Loopback is always published: the portable baseline for every
-      # operator, and the backend a local reverse proxy (e.g. `tailscale
-      # serve`) forwards to. Set NEXGATE_BIND_HOST to additionally publish
-      # the same port on one more host address, such as a tailnet IP.
-      # While the knob is unset, Compose de-duplicates the identical loopback
-      # entry, so the default stays a single loopback binding.
-      - "127.0.0.1:${NEXGATE_PORT:-4000}:4000"
-      - "${NEXGATE_BIND_HOST:-127.0.0.1}:${NEXGATE_PORT:-4000}:4000"
-    volumes:
-      - ./runtime/state/litellm.yaml:/app/config.yaml:ro
-      - ./runtime/state/chatgpt:/root/.config/litellm/chatgpt
-      - ./runtime/state/anthropic:/run/nexgate/anthropic:ro
-      - ./runtime/config/ccproxy.yaml:/app/ccproxy.yaml:ro
-      - ./runtime/config/ccproxy_callback.py:/app/ccproxy_callback.py:ro
-      - ./runtime/config/ccshims:/app/ccshims:ro
-      - ./runtime/config/claude_aware_compression.py:/app/claude_aware_compression.py:ro
-      - ./runtime/config/sitecustomize.py:/app/sitecustomize.py:ro
+      - "127.0.0.1:15432:5432"
     depends_on:
       db:
         condition: service_healthy
-      redis:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD", "curl", "-fsS", "--max-time", "5", "http://127.0.0.1:4000/health/liveliness"]
-      interval: 10s
-      timeout: 5s
-      retries: 12
 
   db:
     restart: unless-stopped
@@ -55,16 +40,6 @@ services:
       test: ["CMD-SHELL", "pg_isready -U nexgate -d nexgate"]
       interval: 5s
       timeout: 5s
-      retries: 12
-
-  redis:
-    restart: unless-stopped
-    image: redis:7-alpine
-    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 5s
-      timeout: 3s
       retries: 12
 
   research-agent:
@@ -92,8 +67,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
-      litellm:
-        condition: service_healthy
+      gateway-relay:
+        condition: service_started
     healthcheck:
       test: ["CMD", ".venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9000/healthz', timeout=5)"]
       interval: 10s

@@ -32,6 +32,10 @@ validate_bind_host() {
   esac
 }
 
+# The API is the Rust gateway, a host process under launchd
+# (com.jakub.nexgate-rust). This stack only runs its stateful support services
+# (Postgres key store, Redis) and the container relay that exposes the gateway
+# under the historical `litellm` network alias.
 compose() {
   NEXGATE_ENV_FILE="$env_file" docker compose "${compose_project_args[@]}" --env-file "$env_file" -f compose.nexgate.yaml "$@"
 }

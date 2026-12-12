@@ -11,6 +11,14 @@ content may train their models. A test pins them out of tier and fallback
 routing; call them by explicit alias if you deliberately accept the terms.
 Do not add credentials to this file.
 
+`qwen4-35b` and `circitron-defender` take OpenAI-compatible base URLs
+including `/v1`. Supply both variables listed for each optional route.
+The Rust renderer carries over function-calling support, not LiteLLM's
+`supports_tool_choice` or `supports_parallel_function_calling` hints.
+The per-route `timeout` and `num_retries` settings apply only to LiteLLM.
+Generated Rust configs use global request and stream timeouts of 1,800
+seconds and a connection timeout of 30 seconds.
+
 The `quick-research` A2A spike is an agent registry entry, not a model catalog
 alias. It is not enabled by the example overlay. Its candidate runtime is
 LiteLLM `1.100.1` with `a2a-sdk==1.1.2`; see the architecture compatibility gate
@@ -169,6 +177,8 @@ and proves gateway transport, not a live research provider's answer quality.
 | `qwen38-heretic-a100` | `NEXGATE_QWEN38_HERETIC_A100_API_BASE`, `NEXGATE_QWEN36_API_KEY` |
 | `qwen38-heretic-lit` | `NEXGATE_QWEN38_HERETIC_LIT_API_BASE`, `NEXGATE_QWEN36_API_KEY` |
 | `qwen38-heretic-rp` | `NEXGATE_QWEN38_HERETIC_RP_API_BASE`, `NEXGATE_QWEN38_HERETIC_RP_API_KEY` |
+| `qwen4-35b` | `NEXGATE_QWEN4_MODAL_API_BASE`, `NEXGATE_QWEN36_API_KEY` |
+| `circitron-defender` | `NEXGATE_DEFENDER_API_BASE`, `DEFENDER_API_KEY` |
 | `llm-422-sink` | `NEXGATE_422_SINK_API_BASE` |
 | `nvidia/deepseek-v4-pro` | `NEXGATE_NVIDIA_DEEPSEEK_V4_PRO_API_BASE`, `NVIDIA_API_KEY` |
 | `nvidia/gpt-oss-20b` | `NEXGATE_NVIDIA_GPT_OSS_20B_API_BASE`, `NVIDIA_API_KEY` |

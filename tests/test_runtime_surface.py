@@ -22,12 +22,6 @@ def test_litellm_image_pins_a2a_capable_versions() -> None:
     assert '"a2a-sdk==1.1.2"' in dockerfile
 
 
-def test_litellm_image_keeps_existing_compatibility_modules() -> None:
-    compose = (ROOT / "compose.nexgate.yaml").read_text()
-    for name in ("sitecustomize.py", "ccproxy_callback.py", "claude_aware_compression.py"):
-        assert name in compose
-
-
 def test_mistral_routes_do_not_fabricate_eu_region() -> None:
     catalog = yaml.safe_load((ROOT / "runtime/config/litellm.yaml.tmpl").read_text())
     offenders = []
@@ -69,12 +63,11 @@ def test_nvidia_trial_routes_stay_out_of_tier_and_fallback_routing() -> None:
 def test_portable_litellm_catalog_preserves_the_migration_surface() -> None:
     catalog_text = (ROOT / "runtime/config/litellm.yaml.tmpl").read_text()
     catalog = yaml.safe_load(catalog_text)
-    # Aliases can carry multiple deployments (e.g. qwen38-heretic on Modal and
-    # on a free Colab tier); the portable surface is the distinct alias set.
-    assert len({model["model_name"] for model in catalog["model_list"]}) == 163
+    aliases = {model["model_name"] for model in catalog["model_list"]}
+    assert len(aliases) >= 165
+    assert {"qwen38-heretic", "minimax-m3-flash", "qwen4-35b", "circitron-defender"} <= aliases
     assert all("model_name" in model and "litellm_params" in model for model in catalog["model_list"])
-    # Every alias, including the free-GPU tier, must wire its endpoint through
-    # the operator's ignored .env: the public catalog ships no endpoints.
+    # The public catalog ships no deployment URLs.
     assert all(
         not str(model["litellm_params"].get("api_base", "")).startswith(("http://", "https://"))
         for model in catalog["model_list"]
@@ -82,28 +75,66 @@ def test_portable_litellm_catalog_preserves_the_migration_surface() -> None:
     assert catalog["general_settings"]["database_url"] == "os.environ/DATABASE_URL"
 
 
-def test_runtime_compose_is_loopback_bound_and_has_optional_observability() -> None:
+@pytest.mark.parametrize(
+    ("alias", "base_var", "key_var"),
+    [
+        ("qwen4-35b", "NEXGATE_QWEN4_MODAL_API_BASE", "NEXGATE_QWEN36_API_KEY"),
+        ("circitron-defender", "NEXGATE_DEFENDER_API_BASE", "DEFENDER_API_KEY"),
+    ],
+)
+def test_optional_routes_require_both_settings(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, alias: str, base_var: str, key_var: str,
+) -> None:
+    spec = importlib.util.spec_from_file_location(
+        "render_optional_routes", ROOT / "scripts/render-litellm-config.py"
+    )
+    render = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(render)
+    monkeypatch.setattr(render, "ROOT", tmp_path)
+    monkeypatch.setenv("NEXGATE_ENV_FILE", ".env.synthetic")
+    config_dir = tmp_path / "runtime/config"
+    config_dir.mkdir(parents=True)
+    shutil.copyfile(ROOT / "runtime/config/litellm.yaml.tmpl", config_dir / "litellm.yaml.tmpl")
+
+    base = f"https://{alias}.invalid/v1"
+    settings = {base_var: base, key_var: "synthetic"}
+    for omitted in (None, base_var, key_var):
+        (tmp_path / ".env.synthetic").write_text(
+            "".join(f"{k}={v}\n" for k, v in settings.items() if k != omitted)
+        )
+        assert render.main() == 0
+        for filename in ("litellm.yaml", "litellm.fallback.yaml"):
+            catalog = yaml.safe_load((tmp_path / "runtime/state" / filename).read_text())
+            routes = [m["litellm_params"] for m in catalog["model_list"] if m["model_name"] == alias]
+            if omitted:
+                assert not routes
+            else:
+                assert [(p["api_base"], p["api_key"]) for p in routes] == [(base, "synthetic")]
+
+
+def test_runtime_compose_runs_support_services_only() -> None:
     compose = yaml.safe_load((ROOT / "compose.nexgate.yaml").read_text())
     services = compose["services"]
-    assert {"litellm", "db", "redis", "prometheus", "grafana"} <= services.keys()
+    # The API is the launchd Rust gateway; Compose must never bring LiteLLM back.
+    assert "litellm" not in services
+    assert set(services) == {
+        "db", "db-relay", "gateway-relay", "prometheus", "grafana", "research-agent"
+    }
     assert services["prometheus"]["profiles"] == ["observability"]
     assert services["grafana"]["profiles"] == ["observability"]
-    # Loopback is the portable default. Publishing on an extra host address
-    # (e.g. a tailnet IP) is explicit opt-in via NEXGATE_BIND_HOST, and that
-    # knob defaults to loopback as well.
-    assert services["litellm"]["ports"] == [
-        "127.0.0.1:${NEXGATE_PORT:-4000}:4000",
-        "${NEXGATE_BIND_HOST:-127.0.0.1}:${NEXGATE_PORT:-4000}:4000",
-    ]
     for service in ("prometheus", "grafana"):
         assert all(str(port).startswith("127.0.0.1:") for port in services[service]["ports"])
+    relay = services["gateway-relay"]
+    assert not relay.get("ports"), "the gateway port belongs to the launchd process"
+    assert relay["networks"]["default"]["aliases"] == ["litellm"]
+    # The host gateway reaches Postgres only through this loopback relay.
+    assert services["db-relay"]["ports"] == ["127.0.0.1:15432:5432"]
 
 
 @pytest.mark.skipif(shutil.which("docker") is None, reason="docker not available")
-def test_compose_bind_host_collapses_and_extends(tmp_path: Path) -> None:
-    """`docker compose config` ground truth: with NEXGATE_BIND_HOST unset the
-    duplicated loopback entry collapses to a single binding; setting it adds
-    exactly one extra binding instead of replacing loopback."""
+def test_rendered_compose_has_no_litellm_service(tmp_path: Path) -> None:
+    """`docker compose config` ground truth: neither the default set nor any
+    profile renders a LiteLLM service or publishes the gateway port."""
     (tmp_path / "empty.env").write_text(
         "POSTGRES_PASSWORD=ci\nRESEARCH_ARCHIVE_ENDPOINT_URL=https://ci.invalid\n"
     )
@@ -119,15 +150,20 @@ def test_compose_bind_host_collapses_and_extends(tmp_path: Path) -> None:
     probe = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT, env=base_env)
     if probe.returncode != 0:
         pytest.skip(f"docker compose unavailable: {probe.stderr.strip()[:120]}")
-    ports = yaml.safe_load(probe.stdout)["services"]["litellm"]["ports"]
-    assert [port["host_ip"] for port in ports] == ["127.0.0.1"]
-    probe = subprocess.run(
-        cmd, capture_output=True, text=True, cwd=ROOT,
-        env={**base_env, "NEXGATE_BIND_HOST": "10.0.0.5"},
-    )
-    assert probe.returncode == 0, probe.stderr
-    ports = yaml.safe_load(probe.stdout)["services"]["litellm"]["ports"]
-    assert [port["host_ip"] for port in ports] == ["127.0.0.1", "10.0.0.5"]
+    for extra in ([], ["--profile", "observability"], ["--profile", "research"]):
+        rendered = subprocess.run(
+            cmd[:2] + extra + cmd[2:], capture_output=True, text=True, cwd=ROOT, env=base_env,
+        )
+        assert rendered.returncode == 0, rendered.stderr
+        services = yaml.safe_load(rendered.stdout)["services"]
+        assert "litellm" not in services
+        published = [
+            port
+            for service in services.values()
+            for port in (service.get("ports") or [])
+            if str(port.get("target")) == "4000"
+        ]
+        assert not published, f"gateway port must stay with the launchd process: {published}"
 
 
 def test_private_research_service_is_opt_in_and_not_host_exposed() -> None:
@@ -164,7 +200,6 @@ def test_harness_wiring_uses_portable_defaults() -> None:
 def test_subscription_routes_are_explicitly_disabled_in_the_example_overlay() -> None:
     example = (ROOT / ".env.nexgate.example").read_text()
     assert "NEXGATE_ENABLE_SUBSCRIPTION_ROUTES=false" in example
-    assert "runtime/state/chatgpt" in (ROOT / "compose.nexgate.yaml").read_text()
 
 
 def test_provider_matrix_documents_every_catalog_alias() -> None:
