@@ -1,3 +1,13 @@
+{
+  "created": "2026-12-14T17:52:02Z",
+  "model": "circitron-defender",
+  "base_url": "https://circitron-defender.livelysky-0bee91ad.swedencentral.azurecontainerapps.io:8443/v1",
+  "scenario": "codegeneration",
+  "release_version": "release_v6",
+  "start_date": "2023-06-03",
+  "end_date": "2023-06-10",
+  "debug": false,
+  "problems": 15,
   "dataset": "livecodebench/code_generation_lite",
   "dataset_revision": "0fe84c3912ea0c4d4a78037083943e8f0c4dd505",
   "harness_commit": "28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24",
@@ -12,3 +22,240 @@
     }
   },
   "notes": "HTTPS tunnelled through an allowlisted host on port 8443 because the VM IP is not on the ACA ingress allowlist. Ledger total includes one 403-rejected reservation and one pre-fix generation pass that emitted fenced markdown instead of extracted code; this run-meta covers the corrected pass (102.167s warm total).",
+  "sampling": {
+    "temperature": 0,
+    "max_tokens": null,
+    "extra": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "instances": [
+    {
+      "question_id": "2757",
+      "latency_s": 7.34,
+      "cold_start_s": 0.0,
+      "usage": {
+        "completion_tokens": 775,
+        "prompt_tokens": 441,
+        "total_tokens": 1216,
+        "prompt_tokens_details": {
+          "cached_tokens": 437
+        }
+      },
+      "answer_bytes": 2926,
+      "code_bytes": 2912
+    },
+    {
+      "question_id": "2785",
+      "latency_s": 1.37,
+      "cold_start_s": 0.0,
+      "usage": {
+        "completion_tokens": 117,
+        "prompt_tokens": 572,
+        "total_tokens": 689,
+        "prompt_tokens_details": {
+          "cached_tokens": 568
+        }
+      },
+      "answer_bytes": 363,
+      "code_bytes": 349
+    },
+    {
+      "question_id": "2786",
+      "latency_s": 3.334,
+      "cold_start_s": 0.0,
+      "usage": {
+        "completion_tokens": 341,
+        "prompt_tokens": 453,
+        "total_tokens": 794,
+        "prompt_tokens_details": {
+          "cached_tokens": 449
+        }
+      },
+      "answer_bytes": 1422,
+      "code_bytes": 1408
+    },
+    {
+      "question_id": "2824",
+      "latency_s": 0.944,
+      "cold_start_s": 0.0,
+      "usage": {
+        "completion_tokens": 68,
+        "prompt_tokens": 424,
+        "total_tokens": 492,
+        "prompt_tokens_details": {
+          "cached_tokens": 420
+        }
+      },
+      "answer_bytes": 178,
+      "code_bytes": 164
+    },
+    {
+      "question_id": "2825",
+      "latency_s": 0.617,
+      "cold_start_s": 0.0,
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 653,
+        "total_tokens": 683,
+        "prompt_tokens_details": {
+          "cached_tokens": 649
+        }
+      },
+      "answer_bytes": 108,
+      "code_bytes": 94
+    },
+    {
+      "question_id": "abc304_a",
+      "latency_s": 1.553,
+      "cold_start_s": 0.0,
+      "usage": {
+        "completion_tokens": 126,
+        "prompt_tokens": 604,
+        "total_tokens": 730,
+        "prompt_tokens_details": {
+          "cached_tokens": 600
+        }
+      },
+      "answer_bytes": 418,
+      "code_bytes": 404
+    },
+    {
+      "question_id": "abc304_b",
+      "latency_s": 2.071,
+      "cold_start_s": 0.0,
+      "usage": {
+        "completion_tokens": 187,
+        "prompt_tokens": 603,
+        "total_tokens": 790,
+        "prompt_tokens_details": {
+          "cached_tokens": 599
+        }
+      },
+      "answer_bytes": 317,
+      "code_bytes": 303
+    },
+    {
+      "question_id": "abc304_c",
+      "latency_s": 1.978,
+      "cold_start_s": 0.0,
+      "usage": {
+        "completion_tokens": 185,
+        "prompt_tokens": 704,
+        "total_tokens": 889,
+        "prompt_tokens_details": {
+          "cached_tokens": 700
+        }
+      },
+      "answer_bytes": 643,
+      "code_bytes": 629
+    },
+    {
+      "question_id": "abc304_d",
+      "latency_s": 4.742,
+      "cold_start_s": 0.0,
+      "usage": {
+        "completion_tokens": 500,
+        "prompt_tokens": 917,
+        "total_tokens": 1417,
+        "prompt_tokens_details": {
+          "cached_tokens": 913
+        }
+      },
+      "answer_bytes": 1609,
+      "code_bytes": 1595
+    },
+    {
+      "question_id": "abc304_e",
+      "latency_s": 9.655,
+      "cold_start_s": 0.0,
+      "usage": {
+        "completion_tokens": 1050,
+        "prompt_tokens": 928,
+        "total_tokens": 1978,
+        "prompt_tokens_details": {
+          "cached_tokens": 924
+        }
+      },
+      "answer_bytes": 3933,
+      "code_bytes": 2904
+    },
+    {
+      "question_id": "abc305_a",
+      "latency_s": 0.99,
+      "cold_start_s": 0.0,
+      "usage": {
+        "completion_tokens": 71,
+        "prompt_tokens": 472,
+        "total_tokens": 543,
+        "prompt_tokens_details": {
+          "cached_tokens": 468
+        }
+      },
+      "answer_bytes": 168,
+      "code_bytes": 154
+    },
+    {
+      "question_id": "abc305_b",
+      "latency_s": 1.319,
+      "cold_start_s": 0.0,
+      "usage": {
+        "completion_tokens": 111,
+        "prompt_tokens": 455,
+        "total_tokens": 566,
+        "prompt_tokens_details": {
+          "cached_tokens": 451
+        }
+      },
+      "answer_bytes": 243,
+      "code_bytes": 229
+    },
+    {
+      "question_id": "abc305_c",
+      "latency_s": 4.084,
+      "cold_start_s": 0.0,
+      "usage": {
+        "completion_tokens": 364,
+        "prompt_tokens": 776,
+        "total_tokens": 1140,
+        "prompt_tokens_details": {
+          "cached_tokens": 772
+        }
+      },
+      "answer_bytes": 1231,
+      "code_bytes": 1217
+    },
+    {
+      "question_id": "abc305_d",
+      "latency_s": 5.762,
+      "cold_start_s": 0.0,
+      "usage": {
+        "completion_tokens": 606,
+        "prompt_tokens": 1167,
+        "total_tokens": 1773,
+        "prompt_tokens_details": {
+          "cached_tokens": 1163
+        }
+      },
+      "answer_bytes": 1941,
+      "code_bytes": 1927
+    },
+    {
+      "question_id": "abc305_e",
+      "latency_s": 56.408,
+      "cold_start_s": 0.0,
+      "usage": {
+        "completion_tokens": 6246,
+        "prompt_tokens": 932,
+        "total_tokens": 7178,
+        "prompt_tokens_details": {
+          "cached_tokens": 51
+        }
+      },
+      "answer_bytes": 20303,
+      "code_bytes": 1044
+    }
+  ]
+}

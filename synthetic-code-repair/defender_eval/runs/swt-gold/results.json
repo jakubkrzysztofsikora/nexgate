@@ -1,0 +1,22 @@
+{
+    "total_instances": 2,
+    "completed_instances": 0,
+    "resolved_instances": 2,
+    "unresolved_instances": 0,
+    "error_instances": 0,
+    "Mean coverage": 1.0,
+    "Mean coverage delta": 0.8636363636363636,
+    "unstopped_instances": 0,
+    "completed_ids": [],
+    "resolved_ids": [
+        "astropy__astropy-12907",
+        "astropy__astropy-14182"
+    ],
+    "unresolved_ids": [],
+    "error_ids": [],
+    "unstopped_containers": [],
+    "unremoved_images": [
+        "exec.eval.x86_64.13bad202ba417fcce45d9d.3d468fac9a9994bfbf6730:latest",
+        "exec.eval.x86_64.13bad202ba417fcce45d9d.bf39a288b5961dc6a5906a:latest"
+    ]
+}

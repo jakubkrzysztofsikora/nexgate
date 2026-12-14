@@ -1,0 +1,38 @@
+{
+    "total_instances": 10,
+    "completed_instances": 0,
+    "resolved_instances": 0,
+    "unresolved_instances": 10,
+    "error_instances": 0,
+    "Mean coverage": 0.0,
+    "Mean coverage delta": 0.0,
+    "unstopped_instances": 0,
+    "completed_ids": [],
+    "resolved_ids": [],
+    "unresolved_ids": [
+        "astropy__astropy-12907",
+        "astropy__astropy-14182",
+        "astropy__astropy-14365",
+        "astropy__astropy-14995",
+        "astropy__astropy-6938",
+        "astropy__astropy-7746",
+        "django__django-10914",
+        "django__django-10924",
+        "django__django-11001",
+        "django__django-11019"
+    ],
+    "error_ids": [],
+    "unstopped_containers": [],
+    "unremoved_images": [
+        "exec.eval.x86_64.13bad202ba417fcce45d9d.3d468fac9a9994bfbf6730:latest",
+        "exec.eval.x86_64.13bad202ba417fcce45d9d.bc1f8b43afbef100783830:latest",
+        "exec.eval.x86_64.13bad202ba417fcce45d9d.bf39a288b5961dc6a5906a:latest",
+        "exec.eval.x86_64.13bad202ba417fcce45d9d.c240587e3a15f6a0aeb6fc:latest",
+        "exec.eval.x86_64.d81a7ecd2364696d235137.574852c4f0e37ee727a920:latest",
+        "exec.eval.x86_64.d81a7ecd2364696d235137.bee9fafe19d6c9386e464f:latest",
+        "exec.eval.x86_64.ee2ad6945f237e9160354f.4586a2d244604116ecaa14:latest",
+        "exec.eval.x86_64.ee2ad6945f237e9160354f.707916ad25523b39d01399:latest",
+        "exec.eval.x86_64.ee2ad6945f237e9160354f.b32cb4f7eb8d719ccbf828:latest",
+        "exec.eval.x86_64.ee2ad6945f237e9160354f.ba5364ee94218ed9b27dca:latest"
+    ]
+}

@@ -1,0 +1,1 @@
+python -m src.main --dataset_name runs/swt-p0/instances.json --split test --is_swt true --predictions_path runs/swt-p0/predictions.jsonl --max_workers 2 --run_id swt-p0

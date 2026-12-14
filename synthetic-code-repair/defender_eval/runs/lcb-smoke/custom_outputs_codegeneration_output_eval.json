@@ -1,0 +1,293 @@
+[
+    {
+        "pass@1": 0.6666666666666666,
+        "detail": {
+            "pass@1": {
+                "0": 0.0,
+                "1": 1.0,
+                "2": 1.0,
+                "3": 1.0,
+                "4": 1.0,
+                "5": 1.0,
+                "6": 1.0,
+                "7": 0.0,
+                "8": 0.0,
+                "9": 0.0,
+                "10": 1.0,
+                "11": 1.0,
+                "12": 1.0,
+                "13": 0.0,
+                "14": 1.0
+            }
+        }
+    },
+    {
+        "0": [
+            [
+                false
+            ]
+        ],
+        "1": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "2": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "3": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "4": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "5": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "6": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "7": [
+            [
+                true,
+                true,
+                true,
+                true,
+                -3
+            ]
+        ],
+        "8": [
+            [
+                true,
+                true,
+                -3
+            ]
+        ],
+        "9": [
+            [
+                true,
+                true,
+                true,
+                -3
+            ]
+        ],
+        "10": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "11": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "12": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "13": [
+            [
+                true,
+                true,
+                true,
+                -3
+            ]
+        ],
+        "14": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ]
+    },
+    [
+        [
+            "{\"output\": \"5\", \"inputs\": \"['1', '12', 1, 8]\", \"expected\": \"11\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"execution time\": 1.049041748046875e-05}"
+        ],
+        [
+            "{\"execution time\": 2.9325485229492188e-05}"
+        ],
+        [
+            "{\"execution time\": 4.00543212890625e-05}"
+        ],
+        [
+            "{\"execution time\": 2.574920654296875e-05}"
+        ],
+        [
+            "{\"execution time\": 0.022216081619262695}"
+        ],
+        [
+            "{\"execution time\": 0.015556573867797852}"
+        ],
+        [
+            "{\"error\": \"TimeoutException()\", \"error_code\": -3, \"error_message\": \"Time Limit Exceeded\", \"inputs\": \"2000 1\\n-1000 0\\n999 0\\n998 0\\n997 0\\n996 0\\n995 0\\n994 0\\n993 0\\n992 0\\n991 0\\n990 0\\n989 0\\n988 0\\n987 0\\n986 0\\n985 0\\n984 0\\n983 0\\n982 0\\n981 0\\n980 0\\n979 0\\n978 0\\n977...(truncated) ... 0\\n-979 0\\n-980 0\\n-981 0\\n-982 0\\n-983 0\\n-984 0\\n-985 0\\n-986 0\\n-987 0\\n-988 0\\n-989 0\\n-990 0\\n-991 0\\n-992 0\\n-993 0\\n-994 0\\n-995 0\\n-996 0\\n-997 0\\n-998 0\\n-999 0\\n\", \"expected\": \"Yes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYe...(truncated) ...s\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\n\"}"
+        ],
+        [
+            "{\"error\": \"TimeoutException()\", \"error_code\": -3, \"error_message\": \"Time Limit Exceeded\", \"inputs\": \"6664348 742814375\\n54654\\n3957788 222175013\\n6397040 227270020\\n5985533 528150239\\n6615854 16793890\\n2240817 412330051\\n5407358 45732235\\n3227582 244192921\\n24...(truncated) ...742505518 742546379 742582069 742598799 742614306 742651696 742655475 742722132 742723156 742724053 742743135 742751425 742766097 742790327 742796255\\n\", \"expected\": \"0 1\\n\"}"
+        ],
+        [
+            "{\"error\": \"TimeoutException()\", \"error_code\": -3, \"error_message\": \"Time Limit Exceeded\", \"inputs\": \"173201 86855\\n19630 66423\\n71051 54459\\n43530 101562\\n19410 88443\\n1093 95370\\n117358 153558\\n83316 163684\\n80766 35516\\n14510 102055\\n33343 6265\\n7264 27523\\n111...(truncated) ...101 122349\\n109835 31157\\n114960 79745\\n110505 26033\\n26301 147404\\n16806 2469\\n120905 91275\\n78982 162404\\n23318 23500\\n130214 9922\\n44252 34405\\n139636 106972\\n\", \"expected\": \"Yes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nNo\\nYes...(truncated) ...es\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nNo\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\nYes\\n\"}"
+        ],
+        [
+            "{\"execution time\": 0.009496688842773438}"
+        ],
+        [
+            "{\"execution time\": 0.014609336853027344}"
+        ],
+        [
+            "{\"execution time\": 0.1774897575378418}"
+        ],
+        [
+            "{\"error\": \"TimeoutException()\", \"error_code\": -3, \"error_message\": \"Time Limit Exceeded\", \"inputs\": \"85583\\n0 7263 7742 71723 74878 84030 89933 91859 93597 109176 114960 120782 142364 151764 176222 178656 187007 199162 200018 202043 223148 224297 23315...(truncated) ...6298 974575157\\n123307992 165399552\\n428227437 594955304\\n310911044 881506071\\n429597288 465451768\\n628447524 744482018\\n40740062 64232127\\n227030 815050218\\n\", \"expected\": \"12992523\\n347328475\\n279524277\\n295016566\\n388306720\\n152244504\\n29630567\\n31611168\\n263619708\\n92515285\\n100118627\\n81766276\\n75658857\\n98073078\\n202464928\\n1748954...(truncated) ...0307916\\n97302576\\n64297482\\n211945214\\n248661096\\n438534323\\n142787749\\n63009868\\n149461191\\n21706795\\n84000017\\n284135452\\n18538984\\n58415076\\n11910935\\n407837471\\n\"}"
+        ],
+        [
+            "{\"execution time\": 8.092712879180908}"
+        ]
+    ]
+]

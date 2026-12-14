@@ -1,0 +1,17 @@
+{
+  "dataset": "eth-sri/SWT-bench_Lite_bm25_27k_zsb",
+  "revision": "2c5fc9dfb431b68aa72dd2083fc74ea9235eff20",
+  "config": "default",
+  "split": "test",
+  "rows": 276,
+  "instance_ids_sha256": "dedca62d045ac4733808ea7a1debc0690aa9c94d85aaa2ae5c738693754f3129",
+  "rows_sha256": "d2737a2074db0c880ae71b5001828ea890fc4a635a77732181e9076d8469bf10",
+  "instances_sha256": "630e39a410b46addeb897b16b0741c9383bfac397ce16ddd80b8adff33e59c81",
+  "files": [
+    {
+      "path": "data/test-00000-of-00001.parquet",
+      "url": "https://huggingface.co/datasets/eth-sri/SWT-bench_Lite_bm25_27k_zsb/resolve/2c5fc9dfb431b68aa72dd2083fc74ea9235eff20/data/test-00000-of-00001.parquet",
+      "sha256": "525a2d420568d930619ae8a5736851bb48be182627f532a20e6d196713cb334f"
+    }
+  ]
+}
