@@ -1,0 +1,39 @@
+{
+  "source_id": "evosuite",
+  "public_url": "https://www.evosuite.org/",
+  "record_version": "EvoSuite/evosuite@6d2e848c683e15ce9eb9a7ace506993ea46db022; tutorial documents an older 1.0.6 artifact separately",
+  "license_or_usage_terms": "LGPL-3.0 for EvoSuite/evosuite code (https://api.github.com/repos/EvoSuite/evosuite). Not a license for external datasets, models or dependencies.",
+  "evidence_confidence": "Primary documentation or code supports the upstream mechanism. The proposed adapter and its local effects are untested.",
+  "primary_evidence": [
+    "https://github.com/EvoSuite/evosuite/blob/6d2e848c683e15ce9eb9a7ace506993ea46db022/client/src/main/java/org/evosuite/assertion/CompleteAssertionGenerator.java addAssertions calls runTest and then extracts assertions from observed traces.",
+    "https://www.evosuite.org/documentation/tutorial-part-1/ command-line tutorial uses a target class and project classpath."
+  ],
+  "eligibility": "Reusable coverage concept only. Exclude captured observations from an unverified target as labels.",
+  "synthetic_provenance": "Start with an independently generated, verified reference. Generate method sequences, record search budget and seed, retain inputs and recompute expected observations from the external interpreter.",
+  "human_dependencies": "Engineers provide the grammar and public API mapping. Search chooses concrete inputs. Generated assertions can silently inherit wrong behavior; do not approve them by hand.",
+  "oracle_independence": "An observed return value is evidence of behavior, not intent. The complete assertion generator observes the implementation it executes. Prefer projecting generated input traces onto the specification before constructing assertions.",
+  "task_construction": "Use generated stateful classes with a reset and boundary rule. Search separately against a conforming and broken version. Compare observations on identical calls with a third semantics implementation.",
+  "agent_loop": "Offline test search only. Do not execute candidate-provided tests as the judge. Apply frozen traces to alternative patches with no feedback channel.",
+  "model_and_reward": "No LLM needed for search. Coverage is a discovery measure, not a reward for accepted repairs. Judge typed public effects, not private field layouts.",
+  "tool_permission_scope": "Proposed boundary: solver gets the generated issue, broken tree, approved dependencies and visible checks only. Replay a source-only patch in a clean isolated guest. Keep the evaluator, reference, hidden cases and network outside solver reach.",
+  "stack_fit": "Java bytecode and JUnit are the direct context. None of the four target stacks is a drop-in Java class harness. Prefer native model-based drivers unless a JVM adapter adds measurable value.",
+  "reproduction": "Proposed replay, not run: Tutorial form: java -jar evosuite-1.0.6.jar -class tutorial.Stack -projectCP target/classes. For a study use one matching generator/runtime release, fixed JDK, generated class, seed and search budget; retain concrete tests for deterministic replay. [uncertain] No verified end-to-end runtime image digest. Pin it, dependency hashes, generator revision, seed, concrete cases and expected-output digest before execution.",
+  "estimated_processing_cost": "[uncertain] Search and repeated executions per class plus compilation. No JVM setup justified solely for the current four stacks. No local measurements. Record CPU time, model tokens, elapsed time and storage per admitted family, including rejected proposals.",
+  "regression_evidence": "Demonstrate an assertion learned on the broken target that passes it and fails on a valid repair. Replace its expected value with the specification output and require the opposite result.",
+  "negative_controls": "Reject characterization of the bug, a visible-example lookup, incomplete reset repair and test edits. Accept an alternative representation with identical observable state.",
+  "false_accepts": "[uncertain] No local trials. Per stack and family report accepted known-wrong patches for EvoSuite / all independently witnessed wrong controls and rejected valid alternatives / all known-valid controls. Record missing, unstable and invalid runs separately; block on any such outcome or misclassification.",
+  "yield_and_accuracy": "[uncertain] Report unique executable traces, flaky tests, reference disagreements and independent fault detection, not coverage alone. No local pass rate. Count generated, admitted, assigned, attempted, solved on first attempt and abstained separately. Include errors in the assigned denominator; pair outcomes by task and estimate uncertainty over independent families, not seeds.",
+  "split_group": "Generated class family, method protocol, target ancestry and all observed traces",
+  "benchmark_overlap": "[uncertain] Tutorial classes and generated assertions from existing libraries are not synthetic study labels. Upstream training overlap is not established by new seeds. Exclude public benchmark artifacts and compare normalized rules, dependency contents and task ancestry.",
+  "split_enforcement": "Before generation assign each connected family (Generated class family, method protocol, target ancestry and all observed traces) to train, development or sealed evaluation. Reject cross-split matches including equivalent specifications, shared template ancestry and answer-bearing dependencies. Filter retrieval by the same manifest. Keep sealed tests and scores out of tuning.",
+  "current_delta": "Highlights why fixture snapshots cannot establish required behavior. No reason to replace the runner, retrieval, model gateway or matched arms.",
+  "adoption_test": "Compare raw observed assertions against recomputed labels on a generated Java example only if evaluating this conceptual approach. Reject direct adoption for non-JVM stacks. No historical credit.",
+  "evidence_gap": "Observations may overconstrain valid implementations; direct transfer to the current stacks is unproven.",
+  "uncertain": [
+    "benchmark_overlap",
+    "estimated_processing_cost",
+    "false_accepts",
+    "reproduction",
+    "yield_and_accuracy"
+  ]
+}

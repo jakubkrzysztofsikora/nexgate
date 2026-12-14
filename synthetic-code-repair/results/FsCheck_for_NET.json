@@ -1,0 +1,40 @@
+{
+  "source_id": "fscheck",
+  "public_url": "https://github.com/fscheck/FsCheck",
+  "record_version": "fscheck/FsCheck@1ef52cfc65d5c318f5ee4da467df9087ad03e34c; stateful testing documentation marked experimental",
+  "license_or_usage_terms": "BSD-3-Clause for fscheck/FsCheck code (https://api.github.com/repos/fscheck/FsCheck). Not a license for external datasets, models or dependencies.",
+  "evidence_confidence": "High for the documented model API and replay inputs. Synthetic rule compiler and local integration remain proposals.",
+  "primary_evidence": [
+    "https://github.com/fscheck/FsCheck/blob/1ef52cfc65d5c318f5ee4da467df9087ad03e34c/docs/StatefulTesting.fsx experimental Machine, Setup, Next, Pre, Run and Check example.",
+    "https://fscheck.github.io/FsCheck/RunningTests.html Config, seeds, failing sizes and shrinking.",
+    "https://github.com/fscheck/FsCheck README: supplied properties, generated examples and .NET language support."
+  ],
+  "eligibility": "Reusable .NET checker. It generates examples, not the truth condition. The specification compiler must generate each property instance.",
+  "synthetic_provenance": "Render an operation alphabet, legal states and expected observations from a versioned finite specification. Sample command sequences under a recorded seed plus mandatory boundary traces. Store concrete inputs before solving and minimized failures after scoring.",
+  "human_dependencies": "Engineers define generic transitions, generators and shrink strategies. No human selects failing examples or supplies individual expected outputs. Handwriting a business assertion per defect would violate scope.",
+  "oracle_independence": "Model.Run updates a simplified abstract state; Check observes the implementation. Use a separate interpreter to compute the state, not target code. Derive preconditions from the model. Include explicit invalid operations if error behavior is specified; never silently skip the failing path.",
+  "task_construction": "Generate an allocation and reversal rule with a finite cap. Mutate the cap check and reversal bookkeeping across two files. Require equality and reversal traces, then minimize any failing trace while maintaining legal state and the failure type.",
+  "agent_loop": "FsCheck is a testing library, not a coding agent. A separate restricted worker builds the patch once, resets the subject for each trace and records observations. Do not feed shrunk hidden counterexamples back to the solver.",
+  "model_and_reward": "No LLM needed. Exact observed outcomes and state transitions give a binary verdict. Reject exhausted or vacuous trials independently of the reported success count.",
+  "tool_permission_scope": "Proposed boundary: solver gets the generated issue, broken tree, approved dependencies and visible checks only. Replay a source-only patch in a clean isolated guest. Keep the evaluator, reference, hidden cases and network outside solver reach. The fixture initializes fresh state for each trace. Keep the model outside candidate code.",
+  "stack_fit": ".NET supported directly. Vue needs a JS driver, data needs a deterministic transaction adapter and infrastructure needs a graph evaluator. Passing an in-memory model says nothing about actual persistence or concurrency.",
+  "reproduction": "Proposed replay, not run: Run dotnet test --no-restore on a prebuilt dependency image with generated properties, fixed replay seed and size. Replay both original and shrunk event sequences from fresh state; persist actual operations even if library versions later change. [uncertain] No verified end-to-end runtime image digest. Pin it, dependency hashes, generator revision, seed, concrete cases and expected-output digest before execution.",
+  "estimated_processing_cost": "[uncertain] For T traces of up to L operations, bound normal execution by T×L transitions plus explicit shrinking and setup caps. No model calls for grading. No local measurements. Record CPU time, model tokens, elapsed time and storage per admitted family, including rejected proposals.",
+  "regression_evidence": "Save the first divergent event, expected and actual projection, original and minimized replay, and proof the restored and alternative versions pass. Do not drop traces where the implementation throws unexpectedly.",
+  "negative_controls": "Reject strict instead of inclusive cap, reversal-only fix, hardcoding the first amount, suppressed commands or altered grader. Accept an equivalent representation producing the same public observations. Force zero, cap and cap-plus-one cases.",
+  "false_accepts": "[uncertain] No local trials. Per stack and family report accepted known-wrong state machines / all independently witnessed wrong controls and rejected valid alternatives / all known-valid controls. Record missing, unstable and invalid runs separately; block on any such outcome or misclassification.",
+  "yield_and_accuracy": "[uncertain] Count discarded sequences, executed operations, witness coverage, shrink attempts and exhausted cases in addition to repairs. No local pass rate. Count generated, admitted, assigned, attempted, solved on first attempt and abstained separately. Include errors in the assigned denominator; pair outcomes by task and estimate uncertainty over independent families, not seeds.",
+  "split_group": "Transition system, operation alphabet, grammar ancestry and all shrink descendants.",
+  "benchmark_overlap": "[uncertain] The documented counter example is not an eligible test instance. Upstream training overlap is not established by new seeds. Exclude public benchmark artifacts and compare normalized rules, dependency contents and task ancestry.",
+  "split_enforcement": "Before generation assign each connected family (canonical transition graphs, generators and minimal traces) to train, development or sealed evaluation. Reject cross-split matches including equivalent specifications, shared template ancestry and answer-bearing dependencies. Filter retrieval by the same manifest. Keep sealed tests and scores out of tuning.",
+  "current_delta": "Adds reproducible .NET behavioral counterexamples to fixture replay without changing Bifrost, retrieval or comparison arms. It cannot infer missing product requirements.",
+  "adoption_test": "Compare fixed examples against exhaustive short traces plus seeded longer ones. Require two independently triggered faults, reproducible shrinking and a passing alternate implementation. Reject skipped required commands. Separate synthetic study only.",
+  "evidence_gap": "Experimental state-machine API needs a version pin. Finite test success is not universal correctness; generators can systematically miss a transition.",
+  "uncertain": [
+    "benchmark_overlap",
+    "estimated_processing_cost",
+    "false_accepts",
+    "reproduction",
+    "yield_and_accuracy"
+  ]
+}

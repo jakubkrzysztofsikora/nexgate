@@ -1,0 +1,41 @@
+{
+  "source_id": "absolute-zero",
+  "public_url": "https://github.com/LeapLabTHU/Absolute-Zero-Reasoner",
+  "record_version": "LeapLabTHU/Absolute-Zero-Reasoner@484afa480c8f6fd77faa3d35451f24f287f58ee1; arXiv:2505.03335 §3",
+  "license_or_usage_terms": "MIT for LeapLabTHU/Absolute-Zero-Reasoner code (https://api.github.com/repos/LeapLabTHU/Absolute-Zero-Reasoner). Not a license for external datasets, models or dependencies.",
+  "evidence_confidence": "High for task roles and execution filters. Python validation is not a proof of repository repair.",
+  "primary_evidence": [
+    "https://arxiv.org/html/2505.03335 §3.3 and Algorithm 1: sample references, propose, validate syntax, safety and determinism, then solve.",
+    "https://arxiv.org/pdf/2505.03335 §3: held-out induction pairs and learnability reward.",
+    "https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/484afa480c8f6fd77faa3d35451f24f287f58ee1/README.md lists proposer and solver roles and Qwen2.5 variants.",
+    "https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/484afa480c8f6fd77faa3d35451f24f287f58ee1/absolute_zero_reasoner/utils/code_utils/python_executor.py execution and timeout handling."
+  ],
+  "eligibility": "Generator candidate only after restricting proposals to a generated grammar. No historical examples or imported buffers.",
+  "synthetic_provenance": "AZR samples previous examples and proposes programs and inputs. It uses execution to derive outputs. The paper describes optional seed programs. Start instead from procedurally enumerated examples, recording every ancestor and rejection.",
+  "human_dependencies": "General task types, validation and reward rules are engineered. A pretrained model supplies proposals; zero task labels does not imply absence of human-authored pretraining. Do not copy upstream example sets.",
+  "oracle_independence": "Execution checks what a program does, not what a ticket meant. For deduction compare the result; for abduction accept any admissible input yielding the target; for induction test withheld inputs. For repairs require a second semantics implementation independent of the emitter.",
+  "task_construction": "Generate a bounded program, enumerate admissible inputs twice in clean processes, reject disagreements and undefined semantics. Mutate its target emitter, require a counterexample and retain unaffected checks. Reject a proposal if the rendered issue omits a decision rule.",
+  "agent_loop": "In AZR one policy alternates proposal and solution, with previous tasks sampled as context. For comparison freeze the proposals before solver access. Use one bounded patch and log every tool outcome. Exclude reward feedback from the sealed set.",
+  "model_and_reward": "Qwen2.5-7B-Coder is one reported base. Proposer learnability and solver execution correctness are different rewards. A hard task is not necessarily a meaningful task. Start without RL, using deterministic verification only.",
+  "tool_permission_scope": "Proposed boundary: solver gets the generated issue, broken tree, approved dependencies and visible checks only. Replay a source-only patch in a clean isolated guest. Keep the evaluator, reference, hidden cases and network outside solver reach. Prefer a finite interpreter over executing arbitrary model-generated Python. A timeout is not isolation.",
+  "stack_fit": "Python computation is the demonstrated setting. Adapters could emit C# predicates, TypeScript reducers, SQL relations or offline resource graphs. UI scheduling, provider behavior and database dialects require separate checks.",
+  "reproduction": "Proposed replay, not run: Serialize the generated program, input set, mode, outputs and parent hashes. Replay each pair under the pinned interpreter twice, then compare the candidate against the independent full table. Use the paper’s Algorithm 1 as a specification, not a local training command. [uncertain] No verified end-to-end runtime image digest. Pin it, dependency hashes, generator revision, seed, concrete cases and expected-output digest before execution.",
+  "estimated_processing_cost": "[uncertain] Separate proposal generation, repeated executions and solver samples. Compare against exhaustive rules without model proposals at matched admitted families. No local measurements. Record CPU time, model tokens, elapsed time and storage per admitted family, including rejected proposals.",
+  "regression_evidence": "A hidden induction example can distinguish a lookup table from a general rule. Require a reproducible failing input on the broken target and full agreement after restoring it. Do not use the proposer reward as that evidence.",
+  "negative_controls": "Reject hardcoded visible outputs, a second defective call site, a grader edit and unstable output. Accept alternate valid inputs for inverse problems, and semantically equivalent repairs for forward evaluation.",
+  "false_accepts": "[uncertain] No local trials. Per stack and family report accepted known-wrong solutions / all independently witnessed wrong controls and rejected valid alternatives / all known-valid controls. Record missing, unstable and invalid runs separately; block on any such outcome or misclassification.",
+  "yield_and_accuracy": "[uncertain] Count proposed triples, invalid executions, duplicates and valid witnessed mutations by reasoning mode. Published reasoning scores do not estimate repository repair yield. No local pass rate. Count generated, admitted, assigned, attempted, solved on first attempt and abstained separately. Include errors in the assigned denominator; pair outcomes by task and estimate uncertainty over independent families, not seeds.",
+  "split_group": "Parent program, sampled demonstrations, equivalent functions and all derived triples.",
+  "benchmark_overlap": "[uncertain] Sampled buffer descendants can reproduce another split even when problem modes differ. Upstream training overlap is not established by new seeds. Exclude public benchmark artifacts and compare normalized rules, dependency contents and task ancestry.",
+  "split_enforcement": "Before generation assign each connected family (program lineage, proposition buffer and behavioral equivalence class) to train, development or sealed evaluation. Reject cross-split matches including equivalent specifications, shared template ancestry and answer-bearing dependencies. Filter retrieval by the same manifest. Keep sealed tests and scores out of tuning.",
+  "current_delta": "Adds automatic task proposal and execution signals, not independent product semantics. Retain the existing Bifrost interface, retrieval limits, trace capture and matched arms. No training prerequisite.",
+  "adoption_test": "Compare procedural enumeration with proposed variants on the same small grammar. Require new non-equivalent witnessed behaviors and perfect diagnostic controls, not more strings. Reject any gain driven by duplicates. No historical claims.",
+  "evidence_gap": "Repeated execution samples cannot exclude nondeterminism on unseen inputs. A verified Python triple is not a multi-file repair.",
+  "uncertain": [
+    "benchmark_overlap",
+    "estimated_processing_cost",
+    "false_accepts",
+    "reproduction",
+    "yield_and_accuracy"
+  ]
+}

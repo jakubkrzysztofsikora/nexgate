@@ -1,0 +1,197 @@
+{
+  "created": "2026-12-14T16:03:37Z",
+  "dataset": "eth-sri/SWT-bench_Lite_bm25_27k_zsb",
+  "model": "circitron-defender",
+  "limit": 10,
+  "lockfile": {
+    "name": "eth-sri/SWT-bench_Lite_bm25_27k_zsb",
+    "resolved_id": "eth-sri/SWT-bench_Lite_bm25_27k_zsb",
+    "config": "default",
+    "split": "test",
+    "revision": "2c5fc9dfb431b68aa72dd2083fc74ea9235eff20",
+    "dev_rows": 23,
+    "rows": 276,
+    "instance_ids_sha256": "dedca62d045ac4733808ea7a1debc0690aa9c94d85aaa2ae5c738693754f3129"
+  },
+  "materialization": "synthetic-code-repair/defender_eval/runs/swt-verified/materialization.json",
+  "execution": {
+    "runner": "Scaleway BASIC3-X8C-32G, Ubuntu 24.04, Docker 29.1.3, 300GB sbs root",
+    "harness_repo": "https://github.com/logic-star-ai/swt-bench",
+    "harness_commit": "be12d4c8e7a5315a6bd60b0cad72736e96a4af3e",
+    "harness_command": "python -m src.main --dataset_name runs/swt-p0/instances.json --split test --is_swt true --predictions_path runs/swt-p0/predictions.jsonl --max_workers 2 --run_id swt-p0 --timeout 1800",
+    "run_id": "swt-p0",
+    "max_workers": 2,
+    "timeout_s": 1800,
+    "duration_s": 3576,
+    "results_file": "results.json",
+    "results_jsonl": "results.jsonl",
+    "reports_dir": "reports/",
+    "summary": {
+      "total": 10,
+      "resolved": 0,
+      "patch_applied": 1,
+      "patch_apply_failed": 9,
+      "errors": 0,
+      "added_f2p": 0,
+      "mean_coverage": 0.0,
+      "mean_coverage_delta": 0.0
+    },
+    "patch_apply_failed_ids": [
+      "astropy__astropy-12907",
+      "astropy__astropy-14182",
+      "astropy__astropy-14365",
+      "astropy__astropy-14995",
+      "astropy__astropy-6938",
+      "astropy__astropy-7746",
+      "django__django-10914",
+      "django__django-10924",
+      "django__django-11019"
+    ],
+    "applied_unresolved_ids": [
+      "django__django-11001"
+    ],
+    "notes": "The one applicable patch added a test module that failed to import (unittest.loader._FailedTest), so added_f2p stayed 0. The harness aggregate reports completed_instances 0 because make_run_report only counts pre-existing report.json files before computing new ones; per-instance reports and unresolved_ids are authoritative. Empty predictions are not skipped: remove_binary_diffs turns an empty model_patch into a newline (truthy), so the harness runs the full test suite for those instances."
+  },
+  "instances": [
+    {
+      "instance_id": "astropy__astropy-12907",
+      "latency_s": 343.999,
+      "usage": {
+        "completion_tokens": 687,
+        "prompt_tokens": 480,
+        "total_tokens": 1167,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "patch_bytes": 1502
+    },
+    {
+      "instance_id": "astropy__astropy-14182",
+      "latency_s": 7.714,
+      "usage": {
+        "completion_tokens": 833,
+        "prompt_tokens": 685,
+        "total_tokens": 1518,
+        "prompt_tokens_details": {
+          "cached_tokens": 80
+        }
+      },
+      "patch_bytes": 0
+    },
+    {
+      "instance_id": "astropy__astropy-14365",
+      "latency_s": 11.744,
+      "usage": {
+        "completion_tokens": 1278,
+        "prompt_tokens": 1004,
+        "total_tokens": 2282,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "patch_bytes": 1837
+    },
+    {
+      "instance_id": "astropy__astropy-14995",
+      "latency_s": 8.068,
+      "usage": {
+        "completion_tokens": 804,
+        "prompt_tokens": 2421,
+        "total_tokens": 3225,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "patch_bytes": 2657
+    },
+    {
+      "instance_id": "astropy__astropy-6938",
+      "latency_s": 3.714,
+      "usage": {
+        "completion_tokens": 388,
+        "prompt_tokens": 354,
+        "total_tokens": 742,
+        "prompt_tokens_details": {
+          "cached_tokens": 80
+        }
+      },
+      "patch_bytes": 1115
+    },
+    {
+      "instance_id": "astropy__astropy-7746",
+      "latency_s": 5.084,
+      "usage": {
+        "completion_tokens": 529,
+        "prompt_tokens": 777,
+        "total_tokens": 1306,
+        "prompt_tokens_details": {
+          "cached_tokens": 80
+        }
+      },
+      "patch_bytes": 1385
+    },
+    {
+      "instance_id": "django__django-10914",
+      "latency_s": 12.705,
+      "usage": {
+        "completion_tokens": 1362,
+        "prompt_tokens": 1504,
+        "total_tokens": 2866,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "patch_bytes": 4826
+    },
+    {
+      "instance_id": "django__django-10924",
+      "latency_s": 7.581,
+      "usage": {
+        "completion_tokens": 778,
+        "prompt_tokens": 1716,
+        "total_tokens": 2494,
+        "prompt_tokens_details": {
+          "cached_tokens": 80
+        }
+      },
+      "patch_bytes": 2897
+    },
+    {
+      "instance_id": "django__django-11001",
+      "latency_s": 4.349,
+      "usage": {
+        "completion_tokens": 434,
+        "prompt_tokens": 1057,
+        "total_tokens": 1491,
+        "prompt_tokens_details": {
+          "cached_tokens": 80
+        }
+      },
+      "patch_bytes": 1064
+    },
+    {
+      "instance_id": "django__django-11019",
+      "latency_s": 5.517,
+      "usage": {
+        "completion_tokens": 476,
+        "prompt_tokens": 3800,
+        "total_tokens": 4276,
+        "prompt_tokens_details": {
+          "cached_tokens": 80
+        }
+      },
+      "patch_bytes": 0
+    }
+  ],
+  "sampling": {
+    "temperature": 0,
+    "max_tokens": 4096,
+    "extra": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "cold_start_seconds": 270.0
+}

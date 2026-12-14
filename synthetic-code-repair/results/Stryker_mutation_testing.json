@@ -1,0 +1,40 @@
+{
+  "source_id": "mutation",
+  "public_url": "https://stryker-mutator.io/docs/",
+  "record_version": "stryker-mutator/stryker-js@43a059b3b8535d2bca9f411b472334e6183cbaea; Mutation Testing Elements scoring definitions",
+  "license_or_usage_terms": "Apache-2.0 for stryker-mutator/stryker-js code (https://api.github.com/repos/stryker-mutator/stryker-js). Not a license for external datasets, models or dependencies.",
+  "evidence_confidence": "Primary documentation or code supports the upstream mechanism. The proposed adapter and its local effects are untested.",
+  "primary_evidence": [
+    "https://stryker-mutator.io/docs/mutation-testing-elements/mutant-states-and-metrics/ defines detected as killed plus timeout, distinguishes no-coverage, invalid and surviving cases.",
+    "https://stryker-mutator.io/docs/mutation-testing-elements/equivalent-mutants/ shows behavior-preserving mutations.",
+    "https://stryker-mutator.io/docs/stryker-js/usage/ CLI configuration."
+  ],
+  "eligibility": "Reusable diagnostic. Do not equate aggregate mutation score with verifier accuracy.",
+  "synthetic_provenance": "Enumerate candidate mutations on generated clean sources. Record operator, span, original source, exact variant and independent distinguishing input. Hold out operator classes not used to construct repair tasks.",
+  "human_dependencies": "Engineers choose a mutation grammar in advance. Generated inputs and independent semantics produce labels. No manual judgment about whether an undistinguished mutant is wrong.",
+  "oracle_independence": "The checker under audit cannot label its own controls. Admit a negative control only after a separate bounded evaluator produces a concrete difference. A survivor with no witness is unresolved unless exhaustive equivalence holds.",
+  "task_construction": "Mutate a comparison boundary, change a branch or omit an update. Require a green original, a buildable mutant and a witness. Classify timeout, invalid build and no test execution separately.",
+  "agent_loop": "Run mutation analysis outside the solver after freezing tests. Keep all mutant IDs and outcomes. Never tune a candidate against sealed controls.",
+  "model_and_reward": "No learned score. Require a reproducible semantic failure, not merely a killed process. A timeout counts as detected upstream but not as a verified rejection here.",
+  "tool_permission_scope": "Proposed boundary: solver gets the generated issue, broken tree, approved dependencies and visible checks only. Replay a source-only patch in a clean isolated guest. Keep the evaluator, reference, hidden cases and network outside solver reach.",
+  "stack_fit": "StrykerJS applies to JS/TS; verify Vue transforms independently. Stryker.NET is a different implementation. Data and infrastructure need domain-specific operators.",
+  "reproduction": "Proposed replay, not run: Use the locked local stryker run configuration on a generated package, archive the report, replay each witnessed mutant with frozen inputs and compare outcome categories. Pin runner timeout and concurrency. [uncertain] No verified end-to-end runtime image digest. Pin it, dependency hashes, generator revision, seed, concrete cases and expected-output digest before execution.",
+  "estimated_processing_cost": "[uncertain] Cost grows with viable mutants times selected tests, plus baseline and independent witness checks. Report equivalent and inconclusive separately. No local measurements. Record CPU time, model tokens, elapsed time and storage per admitted family, including rejected proposals.",
+  "regression_evidence": "Show the original and a valid refactor pass, while a withheld boundary error produces the predicted wrong result. Log the failing assertion and witness, not only the score.",
+  "negative_controls": "Reject lookup-only fixes, isolated call-site repairs, deleted tests and stale outputs. A nonterminating control must be inconclusive, not credited as semantic detection. Accept an equivalent rewrite.",
+  "false_accepts": "[uncertain] No local trials. Per stack and family report accepted known-wrong patches for Stryker mutation testing / all independently witnessed wrong controls and rejected valid alternatives / all known-valid controls. Record missing, unstable and invalid runs separately; block on any such outcome or misclassification.",
+  "yield_and_accuracy": "[uncertain] Report detected, timed out, build-invalid, witnessed, unresolved and equivalent counts, separately from patch accuracy. No local pass rate. Count generated, admitted, assigned, attempted, solved on first attempt and abstained separately. Include errors in the assigned denominator; pair outcomes by task and estimate uncertainty over independent families, not seeds.",
+  "split_group": "Source family, normalized operator, mutation descendants and semantic equivalence class",
+  "benchmark_overlap": "[uncertain] Shared fault operators can let a solver learn an inverse transformation rather than repair. Upstream training overlap is not established by new seeds. Exclude public benchmark artifacts and compare normalized rules, dependency contents and task ancestry.",
+  "split_enforcement": "Before generation assign each connected family (Source family, normalized operator, mutation descendants and semantic equivalence class) to train, development or sealed evaluation. Reject cross-split matches including equivalent specifications, shared template ancestry and answer-bearing dependencies. Filter retrieval by the same manifest. Keep sealed tests and scores out of tuning.",
+  "current_delta": "Audits the grader before spending inference on the existing matched arms. No changes to Bifrost or retrieval.",
+  "adoption_test": "Challenge the same grader with an equivalent mutant, witnessed off-by-one and forced timeout. Require three distinct dispositions. Keep the diagnostic separate from historical qualification.",
+  "evidence_gap": "Mutation adequacy is conditional on operator coverage. No finite control set proves absence of false accepts.",
+  "uncertain": [
+    "benchmark_overlap",
+    "estimated_processing_cost",
+    "false_accepts",
+    "reproduction",
+    "yield_and_accuracy"
+  ]
+}

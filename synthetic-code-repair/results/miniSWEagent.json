@@ -1,0 +1,41 @@
+{
+  "source_id": "mini-swe-agent",
+  "public_url": "https://mini-swe-agent.com/latest/",
+  "record_version": "SWE-agent/mini-swe-agent@04d809ceab9df28f9adaed044884180159172930",
+  "license_or_usage_terms": "MIT for SWE-agent/mini-swe-agent code (https://api.github.com/repos/SWE-agent/mini-swe-agent). Not a license for external datasets, models or dependencies.",
+  "evidence_confidence": "Primary documentation or code supports the upstream mechanism. The proposed adapter and its local effects are untested.",
+  "primary_evidence": [
+    "https://mini-swe-agent.com/latest/advanced/v2_migration/ v2 uses native tool calls by default; textual actions remain a separate mode.",
+    "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/models/litellm_model.py passes BASH_TOOL and reads tool_calls.",
+    "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/config/mini.yaml each action runs in a new subshell.",
+    "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/agents/default.py message accumulation, step/cost checks and action execution."
+  ],
+  "eligibility": "Reusable harness component, not a labeling system. Keep tasks and judging external.",
+  "synthetic_provenance": "Freeze the generated task, model and parser version, visible transcript, working tree and per-action working directory. Reuse no public task labels.",
+  "human_dependencies": "People design the interface, prompts and budgets. Generate every case, issue, input and expected output separately. Do not copy upstream trajectories or derive labels from model preferences.",
+  "oracle_independence": "Produce and seal expected results before the agent sees the issue. Visible checks are diagnostic. Only the external reference on a fresh tree decides whether the submitted patch is correct.",
+  "task_construction": "Use matched generated two-file faults with independent witnesses and unaffected cases. Include irrelevant files to distinguish failed navigation from unsuccessful changes. Reject ambiguous variants before assignment.",
+  "agent_loop": "Linear message history and independent shell actions. A fresh subshell loses local shell state but not filesystem changes. In the proposed comparison retain the existing approved operations and append each result; limit individual actions as well as messages.",
+  "model_and_reward": "One bash tool does not mean text-only transport. v2’s default LiteLLM adapter uses native calls. Pin one wire format with the same model through Bifrost; never compare two protocols while attributing results solely to the loop.",
+  "tool_permission_scope": "Proposed boundary: solver gets the generated issue, broken tree, approved dependencies and visible checks only. Replay a source-only patch in a clean isolated guest. Keep the evaluator, reference, hidden cases and network outside solver reach.",
+  "stack_fit": "Minimal loop is portable if the restricted adapters handle .NET, Vue, data and infrastructure checks. Neither bash nor a fresh process isolates grader assets.",
+  "reproduction": "Proposed replay, not run: Replay the same initial tree, working directory, action schema and ordered action list. Compare observable file hashes after each operation. Set finite step, time, token and cost budgets explicitly instead of assuming library defaults. [uncertain] No verified end-to-end runtime image digest. Pin it, dependency hashes, generator revision, seed, concrete cases and expected-output digest before execution.",
+  "estimated_processing_cost": "[uncertain] Track input growth from repeated history, truncated outputs and number of tools per model response. No local measurements. Record CPU time, model tokens, elapsed time and storage per admitted family, including rejected proposals.",
+  "regression_evidence": "Record observation, attempted action, applied diff, exact result IDs and termination reason. Distinguish parse, retrieval, edit, build and semantic failures. Require clean and restored successes.",
+  "negative_controls": "Reject an example-only patch, editing one of two required sites, rewriting visible checks or submitting an empty change. Accept a different algorithm matching all public effects. A tool error is not a wrong-patch detection.",
+  "false_accepts": "[uncertain] No local trials. Per stack and family report accepted known-wrong patches for mini-SWE-agent / all independently witnessed wrong controls and rejected valid alternatives / all known-valid controls. Record missing, unstable and invalid runs separately; block on any such outcome or misclassification.",
+  "yield_and_accuracy": "[uncertain] Use identical tasks and solver budgets. Report first attempts over all assignments, separately counting invalid tool calls, no patch and timeout. No local pass rate. Count generated, admitted, assigned, attempted, solved on first attempt and abstained separately. Include errors in the assigned denominator; pair outcomes by task and estimate uncertainty over independent families, not seeds.",
+  "split_group": "Task template, semantic family, path permutations and all transcript variants",
+  "benchmark_overlap": "[uncertain] Do not supply solved trajectories or benchmark-specific issue text to either arm. Upstream training overlap is not established by new seeds. Exclude public benchmark artifacts and compare normalized rules, dependency contents and task ancestry.",
+  "split_enforcement": "Before generation assign each connected family (Task template, semantic family, path permutations and all transcript variants) to train, development or sealed evaluation. Reject cross-split matches including equivalent specifications, shared template ancestry and answer-bearing dependencies. Filter retrieval by the same manifest. Keep sealed tests and scores out of tuning.",
+  "current_delta": "A small trace baseline can isolate loop complexity from evidence retrieval. Keep existing sandbox, Bifrost, tools and grader. Do not grant general bash to imitate the upstream runtime.",
+  "adoption_test": "Compare the bounded linear trace with the current loop, same tool inventory. Retain it only if paired success is not worse and measured tokens or latency decrease. Test state reset and persistence independently.",
+  "evidence_gap": "Documentation spans versions. Replaying a transcript verifies environment behavior, not deterministic generation of future model responses.",
+  "uncertain": [
+    "benchmark_overlap",
+    "estimated_processing_cost",
+    "false_accepts",
+    "reproduction",
+    "yield_and_accuracy"
+  ]
+}

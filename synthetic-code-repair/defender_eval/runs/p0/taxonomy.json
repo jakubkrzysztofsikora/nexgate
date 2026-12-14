@@ -1,0 +1,47 @@
+{
+  "counts": {
+    "patch_apply_failed": 10
+  },
+  "rows": [
+    {
+      "instance_id": "astropy__astropy-12907",
+      "cause": "patch_apply_failed"
+    },
+    {
+      "instance_id": "astropy__astropy-13033",
+      "cause": "patch_apply_failed"
+    },
+    {
+      "instance_id": "astropy__astropy-13236",
+      "cause": "patch_apply_failed"
+    },
+    {
+      "instance_id": "astropy__astropy-13398",
+      "cause": "patch_apply_failed"
+    },
+    {
+      "instance_id": "astropy__astropy-13453",
+      "cause": "patch_apply_failed"
+    },
+    {
+      "instance_id": "astropy__astropy-13579",
+      "cause": "patch_apply_failed"
+    },
+    {
+      "instance_id": "astropy__astropy-13977",
+      "cause": "patch_apply_failed"
+    },
+    {
+      "instance_id": "astropy__astropy-14096",
+      "cause": "patch_apply_failed"
+    },
+    {
+      "instance_id": "astropy__astropy-14182",
+      "cause": "patch_apply_failed"
+    },
+    {
+      "instance_id": "astropy__astropy-14309",
+      "cause": "patch_apply_failed"
+    }
+  ]
+}

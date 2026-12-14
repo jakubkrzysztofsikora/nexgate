@@ -1,0 +1,3 @@
+runs/verified/instances.jsonl
+runs/swt-verified/instances.jsonl
+*.lock

@@ -1,0 +1,41 @@
+{
+  "source_id": "swe-playground",
+  "public_url": "https://github.com/neulab/SWE-Playground",
+  "record_version": "neulab/SWE-Playground@4b08c1e8c83f7cb1d35a1ca8ff6540b8c03532dd; arXiv:2512.12216 §§3–5",
+  "license_or_usage_terms": "MIT for neulab/SWE-Playground code (https://api.github.com/repos/neulab/SWE-Playground). Not a license for external datasets, models or dependencies.",
+  "evidence_confidence": "High for the documented phases and prompt contents; independent correctness of generated requirements is not established.",
+  "primary_evidence": [
+    "https://arxiv.org/html/2512.12216 §§3.4–3.5: CodeAct generates tests; implementer can see them and original tests are restored. §4: issues are derived from documentation and tests. §5.1: trajectory counts.",
+    "https://github.com/neulab/SWE-Playground/blob/4b08c1e8c83f7cb1d35a1ca8ff6540b8c03532dd/swe_play/prompts/generate-unit-test-openhands.jinja distinguishes code assertions from multimodal visual verification.",
+    "https://github.com/neulab/SWE-Playground/blob/4b08c1e8c83f7cb1d35a1ca8ff6540b8c03532dd/swe_play/prompts/propose-issue-user.jinja supplies test code to the issue proposer.",
+    "https://github.com/neulab/SWE-Playground/blob/4b08c1e8c83f7cb1d35a1ca8ff6540b8c03532dd/README.md proposal and rollout commands."
+  ],
+  "eligibility": "Generator candidate for structure only. Do not treat generated tests, especially model-judged visuals, as independent labels.",
+  "synthetic_provenance": "Proposal → task checklist → repository setup → generated test suite → implementation. For repair, derive a defect proposal and apply it. Pin model, prompts, tool trace, generated tree and runtime; preserve failed proposals. No private seeds.",
+  "human_dependencies": "People design prompts, scaffolding and selection criteria. Generated checks and implementations share task text. Public evaluation benchmarks are external comparisons only. Exclude visual judgments and any imported examples.",
+  "oracle_independence": "Restoring tests prevents direct edits surviving grading, not overfitting to visible tests. A test-derived issue can encode their omissions. Reserve hidden input partitions from independent semantics before project generation; reject any semantic drift.",
+  "task_construction": "Generate a workspace around a fixed contract. Keep only builds conforming to independent reference outputs. Inject a compiling fault, require a witness, and restore. Exclude unsupported features automatically; log rejected projects.",
+  "agent_loop": "Paper uses OpenHands CodeAct agents with file and execution access. Preserve proposal, test and implementation traces separately. Give the repair solver only visible examples and one bounded attempt; never pass it the generated grading suite.",
+  "model_and_reward": "README proposal example names claude-sonnet-4-20250514; paper §5.1 uses Qwen2.5-Coder bases. These roles differ. Use execution for filtering, not the proposing model’s verdict.",
+  "tool_permission_scope": "Proposed boundary: solver gets the generated issue, broken tree, approved dependencies and visible checks only. Replay a source-only patch in a clean isolated guest. Keep the evaluator, reference, hidden cases and network outside solver reach. Treat generated setup scripts as untrusted; use a fixed external runner instead.",
+  "stack_fit": "Project generation is reusable in principle. .NET and Vue require pinned build adapters; Vue needs observable DOM assertions rather than a visual judge. Restrict data to deterministic engines and infrastructure to offline graphs. No demonstrated four-stack equivalence.",
+  "reproduction": "Proposed replay, not run: Upstream example: python -m swe_play.propose.pipeline --model claude-sonnet-4-20250514 --output generated. For deterministic evaluation replay saved artifacts, not fresh completions. Restore tests from outside the guest; compare with the separate interpreter. [uncertain] No verified end-to-end runtime image digest. Pin it, dependency hashes, generator revision, seed, concrete cases and expected-output digest before execution.",
+  "estimated_processing_cost": "[uncertain] Multiple model stages and builds per project. Amortize setup across tasks but count family correlation. Compare against direct deterministic emission. No local measurements. Record CPU time, model tokens, elapsed time and storage per admitted family, including rejected proposals.",
+  "regression_evidence": "Published workflow restores generated tests. Proposed additional evidence: compare a passing project with a variant satisfying every visible assertion but violating a reserved input. A visible-only pass must not certify it.",
+  "negative_controls": "Reject visible-output lookup, partial multi-file fix, modified test entry point, and matching wrong behavior shared by generator and test writer. Accept independent valid implementation with different internal decomposition.",
+  "false_accepts": "[uncertain] No local trials. Per stack and family report accepted known-wrong project patches / all independently witnessed wrong controls and rejected valid alternatives / all known-valid controls. Record missing, unstable and invalid runs separately; block on any such outcome or misclassification.",
+  "yield_and_accuracy": "[uncertain] Paper §5.1 reports 28 projects, 280 general and 424 specialized trajectories (213 resolution, 183 reproduction, 28 library). These are not 704 independent projects or a generation acceptance rate. No local pass rate. Count generated, admitted, assigned, attempted, solved on first attempt and abstained separately. Include errors in the assigned denominator; pair outcomes by task and estimate uncertainty over independent families, not seeds.",
+  "split_group": "Entire project, proposal chain, generated checklist, template and derived issue variants.",
+  "benchmark_overlap": "[uncertain] Public trajectories and benchmark-inspired prompts may overlap common tasks. Do not import them. Upstream training overlap is not established by new seeds. Exclude public benchmark artifacts and compare normalized rules, dependency contents and task ancestry.",
+  "split_enforcement": "Before generation assign each connected family (root project proposal, test lineage and equivalent specifications) to train, development or sealed evaluation. Reject cross-split matches including equivalent specifications, shared template ancestry and answer-bearing dependencies. Filter retrieval by the same manifest. Keep sealed tests and scores out of tuning.",
+  "current_delta": "Adds project variety missing from fixed fixture replay. Keep the existing restricted tools, retrieval and Bifrost; importing the entire upstream runtime would confound agent and data effects.",
+  "adoption_test": "Compare one generated scaffold with a deterministic scaffold under the same spec and faults. Require identical independent outcomes and no hidden data in the workspace. Prefer deterministic scaffolding unless variety adds distinct controlled failures. No historical credit.",
+  "evidence_gap": "Agent agreement is not an independent oracle. Published counts cannot establish cost per eligible family or transfer to a private stack.",
+  "uncertain": [
+    "benchmark_overlap",
+    "estimated_processing_cost",
+    "false_accepts",
+    "reproduction",
+    "yield_and_accuracy"
+  ]
+}

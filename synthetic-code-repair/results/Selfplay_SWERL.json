@@ -1,0 +1,41 @@
+{
+  "source_id": "self-play-swe",
+  "public_url": "https://arxiv.org/html/2512.18552v3",
+  "record_version": "arXiv:2512.18552v3, §§2.3–2.4 and 3",
+  "license_or_usage_terms": "[uncertain] Paper-only comparison. No implementation or checkpoint redistribution terms established here.",
+  "evidence_confidence": "High for published artifact requirements, not for replication. The abstract’s lack of supplied labels differs from lack of existing tests.",
+  "primary_evidence": [
+    "https://arxiv.org/html/2512.18552v3 §2.3 Consistency validation: test files must exist in the original repository, original tests pass, injection causes failure and weakening hides failures.",
+    "https://arxiv.org/html/2512.18552v3 §2.3 Inverse mutation testing: revert one changed file at a time; §2.4 restore tests and score the solver.",
+    "https://arxiv.org/abs/2512.18552v3 Abstract reports +10.4 and +7.8 points on SWE-bench Verified and Pro. These are author results, not local measurements."
+  ],
+  "eligibility": "Reusable component only. The published recipe can use tests discovered in real repositories. For this study generate both the repository and all pre-injection tests.",
+  "synthetic_provenance": "SSR starts from sandboxed repositories and dependencies. A model produces a bug patch, test-weakening patch, test list, runner and parser. Use fresh generated roots, immutable reference outputs and a fixed external parser for the adaptation.",
+  "human_dependencies": "No separately supplied issue labels or test runner are required, yet original test files inform scoring. Their authorship is not guaranteed synthetic. Exclude unverified repositories and test histories.",
+  "oracle_independence": "The injector can choose weak tests. Restoration protects integrity but not completeness. Derive checks before injection from independent rules and bind the exact check IDs and results externally. No generated parser may certify its own success.",
+  "task_construction": "Verify clean success and full-defect failure, then revert each changed file alone. Require each revert to turn at least one failing check green. Separately require every insufficient partial repair still fails overall. A joint defect where either revert fixes everything needs separate classification.",
+  "agent_loop": "Published injector and solver alternate. The solver receives the weakened state and failures can become higher-order tasks. Freeze each root family before evaluation and never recycle sealed failures into development. Log all attempted patches.",
+  "model_and_reward": "Paper uses CWM-sft before RL. Solver reward depends on test outcomes; injector feedback combines consistency and solver outcomes. Borrow the validation matrix, not the training recipe.",
+  "tool_permission_scope": "Proposed boundary: solver gets the generated issue, broken tree, approved dependencies and visible checks only. Replay a source-only patch in a clean isolated guest. Keep the evaluator, reference, hidden cases and network outside solver reach. Separate visible examples from hidden tests without distributing a reversible weakening patch.",
+  "stack_fit": "Applicable to generated .NET and Vue multi-file edits, data producer/consumer mismatches and linked infrastructure declarations. Proposed adapters must observe real effects; path counts alone do not prove a joint repair. No local stack evidence.",
+  "reproduction": "Proposed replay, not run: Build from a clean generated tree for every cell. Apply injected changes, check the exact failing IDs, revert each file separately from the same full defect, and run restored and alternative patches. Compare complete result maps, not exit code alone. [uncertain] No verified end-to-end runtime image digest. Pin it, dependency hashes, generator revision, seed, concrete cases and expected-output digest before execution.",
+  "estimated_processing_cost": "[uncertain] For k modified files budget at least k+3 replays: clean, broken, k independent reversions, restored. Add controls and repeats; model rollout cost is separate. No local measurements. Record CPU time, model tokens, elapsed time and storage per admitted family, including rejected proposals.",
+  "regression_evidence": "A per-file recovery witness proves contribution to the tested failure set, not unique necessity or completeness. The full repair must recover every expected check without losing passing checks.",
+  "negative_controls": "Reject a cosmetic second file, visible-example special case, one-sided repair leaving another witness red, empty test map, grader change and missing check. Accept equivalent complete behavior without exact diff match.",
+  "false_accepts": "[uncertain] No local trials. Per stack and family report accepted known-wrong multi-file repairs / all independently witnessed wrong controls and rejected valid alternatives / all known-valid controls. Record missing, unstable and invalid runs separately; block on any such outcome or misclassification.",
+  "yield_and_accuracy": "[uncertain] Paper improvements use real benchmark tasks. Count proposed bugs, validated artifacts, distinct roots and higher-order descendants separately; do not treat descendants as independent. No local pass rate. Count generated, admitted, assigned, attempted, solved on first attempt and abstained separately. Include errors in the assigned denominator; pair outcomes by task and estimate uncertainty over independent families, not seeds.",
+  "split_group": "Original repository, injected bug, test lineage and all higher-order descendants.",
+  "benchmark_overlap": "[uncertain] Real repository ancestry and original tests violate the fully generated boundary unless regenerated from scratch. Upstream training overlap is not established by new seeds. Exclude public benchmark artifacts and compare normalized rules, dependency contents and task ancestry.",
+  "split_enforcement": "Before generation assign each connected family (repository and higher-order bug tree) to train, development or sealed evaluation. Reject cross-split matches including equivalent specifications, shared template ancestry and answer-bearing dependencies. Filter retrieval by the same manifest. Keep sealed tests and scores out of tuning.",
+  "current_delta": "Adds a concrete multi-file contribution check to existing fixture replay. Keep the restricted runner, Bifrost and matched arms. It does not resolve historical expectation authorship or family custody.",
+  "adoption_test": "First evaluate two independent faults in two files plus a cosmetic edit. Reject cosmetic inflation and incomplete repairs. Compare to simply counting changed files; keep inverse checks only if they discriminate. No training or historical admission.",
+  "evidence_gap": "Tests may miss wrong behaviors. Reverting single files can miss interactions; require an explicit behavior witness and a separate partial-repair check.",
+  "uncertain": [
+    "benchmark_overlap",
+    "estimated_processing_cost",
+    "false_accepts",
+    "license_or_usage_terms",
+    "reproduction",
+    "yield_and_accuracy"
+  ]
+}

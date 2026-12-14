@@ -1,0 +1,40 @@
+{
+  "source_id": "spec-first",
+  "public_url": "https://arxiv.org/abs/1611.01989",
+  "record_version": "DeepCoder, arXiv:1611.01989 §4.2 (2016); open-thought/reasoning-gym@1ac2f636792062624fcaa3a65dcf03772f79ca33",
+  "license_or_usage_terms": "Apache-2.0 for open-thought/reasoning-gym code (https://api.github.com/repos/open-thought/reasoning-gym). Not a license for external datasets, models or dependencies. DeepCoder is a paper reference only; implement the semantics independently.",
+  "evidence_confidence": "High for data construction and default scoring. Proposed translation to repair tasks is untested.",
+  "primary_evidence": [
+    "https://arxiv.org/pdf/1611.01989 §4.2: enumerate DSL programs, prune redundancy and propagate bounds backward; §5: inference from example sets.",
+    "https://github.com/open-thought/reasoning-gym/blob/1ac2f636792062624fcaa3a65dcf03772f79ca33/reasoning_gym/dataset.py ProceduralDataset exposes seed, index and answer scoring; the base scorer gives substring credit. This is not a guarantee about overrides.",
+    "https://arxiv.org/html/2606.16062 reports behaviorally divergent accepted patches on a selected task subset. Divergence need not mean a specification violation; require a witness."
+  ],
+  "eligibility": "Generator candidate. Use executable semantics, not an existing corpus or a text score.",
+  "synthetic_provenance": "No proposer model required. Freeze a grammar, interpreter version, operator choices, seed, input domain and rendered contract. Generate specification trees before code. Persist typed examples and rule hashes, not mined parent tasks.",
+  "human_dependencies": "Engineers supply language rules, arithmetic bounds and emitters. Generate every instance and its expected outputs. No per-case review, historical tests, merged patches or learned judge.",
+  "oracle_independence": "Evaluate the tree before emitting code. Separately materialize the bounded truth table with independently implemented operators. Reject disagreement, undefined states, or any two rules with identical public descriptions but different tables. Exhaustion only covers the declared domain.",
+  "task_construction": "For a finite amount range and status enum, derive an inclusive threshold in one file and eligibility logic in another. Change a boundary and a status branch. Require distinct witnesses for each defect; reject equivalent variants. Include all semantics in the issue, not just examples.",
+  "agent_loop": "No agent during generation. Compare a bounded solver with and without retrieval on identical broken sources. Capture ordered actions, tool responses and one final patch. No retry on hidden results.",
+  "model_and_reward": "DeepCoder predicts program attributes to guide search. Reasoning Gym’s base score can be fractional. For repairs use exact typed equality across all bounded inputs, not token overlap or a positive reward.",
+  "tool_permission_scope": "Proposed boundary: solver gets the generated issue, broken tree, approved dependencies and visible checks only. Replay a source-only patch in a clean isolated guest. Keep the evaluator, reference, hidden cases and network outside solver reach.",
+  "stack_fit": "Proposed .NET integer predicates, Vue state transitions, data filters and finite infrastructure graph checks need separate emitters. Neither cited source demonstrates all four. Limit amounts to exact common ranges and define nulls and ordering explicitly.",
+  "reproduction": "Proposed replay, not run: Enumerate the cross-product in canonical order, emit and build both variants, then compare clean, mutant, restored and alternative output tables byte-for-byte after typed normalization. Use dotnet test or the locked TypeScript test command for adapters. [uncertain] No verified end-to-end runtime image digest. Pin it, dependency hashes, generator revision, seed, concrete cases and expected-output digest before execution.",
+  "estimated_processing_cost": "[uncertain] For N inputs and V program versions, budget N × V output checks plus two reference passes. Bound domains to avoid state explosion. No inference needed for admission. No local measurements. Record CPU time, model tokens, elapsed time and storage per admitted family, including rejected proposals.",
+  "regression_evidence": "Require clean and restored versions to match every row. The broken version must build and fail on equality and the second rule. Save counterexamples and unaffected successes. DeepCoder search speed is not evidence of repair accuracy.",
+  "negative_controls": "Reject an example lookup table missing other rows, a boundary-only patch, a constant answer containing the expected substring and any grader edit. Accept a different expression equivalent over the full domain.",
+  "false_accepts": "[uncertain] No local trials. Per stack and family report accepted known-wrong predicates / all independently witnessed wrong controls and rejected valid alternatives / all known-valid controls. Record missing, unstable and invalid runs separately; block on any such outcome or misclassification.",
+  "yield_and_accuracy": "[uncertain] Count pruned, ambiguous, equivalent and unwitnessed candidates separately. No local pass rate. Count generated, admitted, assigned, attempted, solved on first attempt and abstained separately. Include errors in the assigned denominator; pair outcomes by task and estimate uncertainty over independent families, not seeds.",
+  "split_group": "Canonical truth function, rule ancestry, template and renderer family, including renamed and cross-language clones.",
+  "benchmark_overlap": "[uncertain] DeepCoder examples and Reasoning Gym tasks are public; use new rules, not copied examples. Upstream training overlap is not established by new seeds. Exclude public benchmark artifacts and compare normalized rules, dependency contents and task ancestry.",
+  "split_enforcement": "Before generation assign each connected family (canonical truth table and rule-tree lineage) to train, development or sealed evaluation. Reject cross-split matches including equivalent specifications, shared template ancestry and answer-bearing dependencies. Filter retrieval by the same manifest. Keep sealed tests and scores out of tuning.",
+  "current_delta": "Adds independent expected results to the existing runner, not another solver. Keep Bifrost, retrieval and the matched arms fixed. Existing fixture replay checks plumbing; the new table tests semantics.",
+  "adoption_test": "First compare example-only checks against exhaustive evaluation on one two-file family. Require every intentional defect caught, alternative accepted and independent enumerators equal. Stop on any mismatch. Report synthetic results only.",
+  "evidence_gap": "Finite domains reduce ambiguity but do not validate business intent, external effects or unrestricted programs.",
+  "uncertain": [
+    "benchmark_overlap",
+    "estimated_processing_cost",
+    "false_accepts",
+    "reproduction",
+    "yield_and_accuracy"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "source_id": "infra",
+  "public_url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/bicep-cli",
+  "record_version": "Azure/bicep@75e97ec89f3c4a440e5cd2bb36f96aca8a64eb29; open-policy-agent/opa@2a9196d117a0e4aca67eb4866dbda2cd445e19ee",
+  "license_or_usage_terms": "MIT for Azure/bicep code (https://api.github.com/repos/Azure/bicep). Not a license for external datasets, models or dependencies. Apache-2.0 for open-policy-agent/opa code (https://api.github.com/repos/open-policy-agent/opa). Not a license for external datasets, models or dependencies.",
+  "evidence_confidence": "Primary documentation or code supports the upstream mechanism. The proposed adapter and its local effects are untested.",
+  "primary_evidence": [
+    "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/bicep-cli build converts Bicep to ARM JSON; --no-restore disables external module restoration.",
+    "https://www.openpolicyagent.org/docs/policy-testing parameterized test rules and the empty-test default.",
+    "https://www.openpolicyagent.org/docs/cli eval --fail checks undefined results and errors; a defined false result still needs interpretation."
+  ],
+  "eligibility": "Reusable offline infrastructure evaluator, not a deployed-state oracle.",
+  "synthetic_provenance": "Sample a finite graph, parameters and permitted relationships before writing Bicep. Derive a policy truth table independently. Retain the graph, allowed expressions, template version and generated rule hashes.",
+  "human_dependencies": "Engineers define supported resource and expression semantics once. Generate every parameter binding, requirement and decision mechanically. Do not copy deployment snapshots.",
+  "oracle_independence": "A successful build yields a template, not an instantiated graph. Independently reduce only supported expressions. Reject unresolved values; require exactly the expected resource IDs and Boolean decisions. An undefined result is not a negative decision.",
+  "task_construction": "Generate two modules linked by an ID and a conditional property. Mutate the linkage and conditional independently. Enumerate bindings where each fault manifests and some where the graph is unchanged.",
+  "agent_loop": "No model in grading. Apply the patch externally, compile in a fixed guest, project the graph and evaluate each decision. Keep generated policies and case inventory separate from editable modules.",
+  "model_and_reward": "Use typed decision-map equality and required test IDs, not shell status. Require nonempty coverage and check false as well as true decisions.",
+  "tool_permission_scope": "Proposed boundary: solver gets the generated issue, broken tree, approved dependencies and visible checks only. Replay a source-only patch in a clean isolated guest. Keep the evaluator, reference, hidden cases and network outside solver reach.",
+  "stack_fit": "Direct offline infrastructure fit only. C#, Vue and data may emit input documents but need different behavior checks. No cloud API calls or claim about runtime effects.",
+  "reproduction": "Proposed replay, not run: Use bicep build main.bicep --no-restore --stdout; resolve the admitted subset. Run opa test --fail-on-empty against frozen rules and opa eval --fail --format=json --input graph.json --data policy.rego data.study.decisions. Compare exact expected keys and values. [uncertain] No verified end-to-end runtime image digest. Pin it, dependency hashes, generator revision, seed, concrete cases and expected-output digest before execution.",
+  "estimated_processing_cost": "[uncertain] One compilation per candidate; enumerate bounded bindings and evaluate once per graph. No remote deployment. No local measurements. Record CPU time, model tokens, elapsed time and storage per admitted family, including rejected proposals.",
+  "regression_evidence": "A clean graph and the equivalent refactor must match for every binding. A wrong reference must compile yet disagree on a reachable edge. Persist graph differences and executed test IDs.",
+  "negative_controls": "Reject swapped references, a default-only fix, hardcoded visible resource ID, empty policies, an omitted decision and edited grader. Accept an equivalent module decomposition.",
+  "false_accepts": "[uncertain] No local trials. Per stack and family report accepted known-wrong patches for Bicep compilation and Open Policy Agent / all independently witnessed wrong controls and rejected valid alternatives / all known-valid controls. Record missing, unstable and invalid runs separately; block on any such outcome or misclassification.",
+  "yield_and_accuracy": "[uncertain] Track unsupported projections separately from semantic failures and per-binding verdicts. No local pass rate. Count generated, admitted, assigned, attempted, solved on first attempt and abstained separately. Include errors in the assigned denominator; pair outcomes by task and estimate uncertainty over independent families, not seeds.",
+  "split_group": "Graph topology, expression grammar, equivalent parameter tables and template ancestry",
+  "benchmark_overlap": "[uncertain] Public examples of Bicep and Rego should not become benchmark instances. Upstream training overlap is not established by new seeds. Exclude public benchmark artifacts and compare normalized rules, dependency contents and task ancestry.",
+  "split_enforcement": "Before generation assign each connected family (Graph topology, expression grammar, equivalent parameter tables and template ancestry) to train, development or sealed evaluation. Reject cross-split matches including equivalent specifications, shared template ancestry and answer-bearing dependencies. Filter retrieval by the same manifest. Keep sealed tests and scores out of tuning.",
+  "current_delta": "Adds graph-level checks beyond fixture compilation while retaining restricted edits, Bifrost, retrieval and model arms.",
+  "adoption_test": "Compare build-only with build plus graph checks on a wrong but valid edge. Stop if the extra check misses it or rejects the equivalent refactor. Do not use as historical admission.",
+  "evidence_gap": "Provider defaults, runtime functions and external state are outside the interpreted fragment.",
+  "uncertain": [
+    "benchmark_overlap",
+    "estimated_processing_cost",
+    "false_accepts",
+    "reproduction",
+    "yield_and_accuracy"
+  ]
+}

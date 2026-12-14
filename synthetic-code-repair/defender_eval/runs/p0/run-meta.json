@@ -1,0 +1,158 @@
+{
+  "created": "2026-12-14T15:47:43Z",
+  "dataset": "SWE-bench/SWE-bench_Verified",
+  "model": "circitron-defender",
+  "limit": 10,
+  "lockfile": {
+    "name": "SWE-bench/SWE-bench_Verified",
+    "resolved_id": "SWE-bench/SWE-bench_Verified",
+    "config": "default",
+    "split": "test",
+    "revision": "78f471bf655a3137b2e8a75af1501690ec009ec3",
+    "rows": 500,
+    "instance_ids_sha256": "fad0fdea4fc2315e9b78cdf80882a32e32393297052e502e0e63c79ad648fb85"
+  },
+  "materialization": "synthetic-code-repair/defender_eval/runs/verified/materialization.json",
+  "instances": [
+    {
+      "instance_id": "astropy__astropy-12907",
+      "latency_s": 10.942,
+      "usage": {
+        "completion_tokens": 1202,
+        "prompt_tokens": 462,
+        "total_tokens": 1664,
+        "prompt_tokens_details": {
+          "cached_tokens": 62
+        }
+      },
+      "patch_bytes": 458
+    },
+    {
+      "instance_id": "astropy__astropy-13033",
+      "latency_s": 2.501,
+      "usage": {
+        "completion_tokens": 252,
+        "prompt_tokens": 2189,
+        "total_tokens": 2441,
+        "prompt_tokens_details": {
+          "cached_tokens": 2185
+        }
+      },
+      "patch_bytes": 928
+    },
+    {
+      "instance_id": "astropy__astropy-13236",
+      "latency_s": 3.767,
+      "usage": {
+        "completion_tokens": 366,
+        "prompt_tokens": 775,
+        "total_tokens": 1141,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "patch_bytes": 432
+    },
+    {
+      "instance_id": "astropy__astropy-13398",
+      "latency_s": 19.99,
+      "usage": {
+        "completion_tokens": 2054,
+        "prompt_tokens": 4719,
+        "total_tokens": 6773,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "patch_bytes": 3490
+    },
+    {
+      "instance_id": "astropy__astropy-13453",
+      "latency_s": 5.58,
+      "usage": {
+        "completion_tokens": 446,
+        "prompt_tokens": 4582,
+        "total_tokens": 5028,
+        "prompt_tokens_details": {
+          "cached_tokens": 62
+        }
+      },
+      "patch_bytes": 481
+    },
+    {
+      "instance_id": "astropy__astropy-13579",
+      "latency_s": 3.032,
+      "usage": {
+        "completion_tokens": 247,
+        "prompt_tokens": 1878,
+        "total_tokens": 2125,
+        "prompt_tokens_details": {
+          "cached_tokens": 62
+        }
+      },
+      "patch_bytes": 722
+    },
+    {
+      "instance_id": "astropy__astropy-13977",
+      "latency_s": 4.116,
+      "usage": {
+        "completion_tokens": 392,
+        "prompt_tokens": 1285,
+        "total_tokens": 1677,
+        "prompt_tokens_details": {
+          "cached_tokens": 62
+        }
+      },
+      "patch_bytes": 1227
+    },
+    {
+      "instance_id": "astropy__astropy-14096",
+      "latency_s": 2.533,
+      "usage": {
+        "completion_tokens": 235,
+        "prompt_tokens": 605,
+        "total_tokens": 840,
+        "prompt_tokens_details": {
+          "cached_tokens": 62
+        }
+      },
+      "patch_bytes": 820
+    },
+    {
+      "instance_id": "astropy__astropy-14182",
+      "latency_s": 2.502,
+      "usage": {
+        "completion_tokens": 228,
+        "prompt_tokens": 667,
+        "total_tokens": 895,
+        "prompt_tokens_details": {
+          "cached_tokens": 62
+        }
+      },
+      "patch_bytes": 601
+    },
+    {
+      "instance_id": "astropy__astropy-14309",
+      "latency_s": 4.131,
+      "usage": {
+        "completion_tokens": 389,
+        "prompt_tokens": 1515,
+        "total_tokens": 1904,
+        "prompt_tokens_details": {
+          "cached_tokens": 62
+        }
+      },
+      "patch_bytes": 562
+    }
+  ],
+  "sampling": {
+    "temperature": 0,
+    "max_tokens": 4096,
+    "extra": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "cold_start_seconds": 0.0
+}

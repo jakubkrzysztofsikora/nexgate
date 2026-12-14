@@ -1,0 +1,40 @@
+{
+  "source_id": "swe-agent",
+  "public_url": "https://github.com/SWE-agent/SWE-agent",
+  "record_version": "SWE-agent/SWE-agent@3ea751c087f32b16e039a2233dd6eefecef325d5",
+  "license_or_usage_terms": "MIT for SWE-agent/SWE-agent code (https://api.github.com/repos/SWE-agent/SWE-agent). Not a license for external datasets, models or dependencies.",
+  "evidence_confidence": "Primary documentation or code supports the upstream mechanism. The proposed adapter and its local effects are untested.",
+  "primary_evidence": [
+    "https://github.com/SWE-agent/SWE-agent/blob/3ea751c087f32b16e039a2233dd6eefecef325d5/config/default.yaml tool bundles include registry, editor and review-on-submit; parser type function_calling.",
+    "https://swe-agent.com/latest/usage/trajectories/ describes the JSON .traj output with actions and observations.",
+    "https://github.com/SWE-agent/SWE-agent project and agent-computer interface."
+  ],
+  "eligibility": "Reusable harness component, not a labeling system. Keep tasks and judging external.",
+  "synthetic_provenance": "Pin the original generated task, allowed search corpus, interface schema and tool responses. Treat each trajectory as evidence of actions, not a new independent task.",
+  "human_dependencies": "People design the interface, prompts and budgets. Generate every case, issue, input and expected output separately. Do not copy upstream trajectories or derive labels from model preferences.",
+  "oracle_independence": "Produce and seal expected results before the agent sees the issue. Visible checks are diagnostic. Only the external reference on a fresh tree decides whether the submitted patch is correct.",
+  "task_construction": "Use matched generated two-file faults with independent witnesses and unaffected cases. Include irrelevant files to distinguish failed navigation from unsuccessful changes. Reject ambiguous variants before assignment.",
+  "agent_loop": "Study structured navigation, an explicit editor and review before submission. Map these to restricted search, preview, edit and visible checks, not unbounded shell. Log action-level status. Count any review call inside the same model-call and time budget.",
+  "model_and_reward": "Model-configurable. The examined default expects structured function calls. Use one pinned untuned model through Bifrost in both arms. Reject malformed actions and score the first submitted patch only.",
+  "tool_permission_scope": "Proposed boundary: solver gets the generated issue, broken tree, approved dependencies and visible checks only. Replay a source-only patch in a clean isolated guest. Keep the evaluator, reference, hidden cases and network outside solver reach.",
+  "stack_fit": "Language-independent navigation is plausible across all four stacks; builds, IDE diagnostics and graders remain stack-specific. A well-formed edit is not evidence that the project works.",
+  "reproduction": "Proposed replay, not run: Freeze config/default.yaml and the effective tool schemas. Replay saved actions against a fresh generated checkout, comparing observations and final patch digest. For a live comparison fix model revision, temperature and stop rules separately. [uncertain] No verified end-to-end runtime image digest. Pin it, dependency hashes, generator revision, seed, concrete cases and expected-output digest before execution.",
+  "estimated_processing_cost": "[uncertain] Measure extra messages and context from review, invalid edits per attempted action and time to first valid diff. No local measurements. Record CPU time, model tokens, elapsed time and storage per admitted family, including rejected proposals.",
+  "regression_evidence": "Record observation, attempted action, applied diff, exact result IDs and termination reason. Distinguish parse, retrieval, edit, build and semantic failures. Require clean and restored successes.",
+  "negative_controls": "Reject an example-only patch, editing one of two required sites, rewriting visible checks or submitting an empty change. Accept a different algorithm matching all public effects. A tool error is not a wrong-patch detection.",
+  "false_accepts": "[uncertain] No local trials. Per stack and family report accepted known-wrong patches for SWE-agent / all independently witnessed wrong controls and rejected valid alternatives / all known-valid controls. Record missing, unstable and invalid runs separately; block on any such outcome or misclassification.",
+  "yield_and_accuracy": "[uncertain] Use identical tasks and solver budgets. Report first attempts over all assignments, separately counting invalid tool calls, no patch and timeout. No local pass rate. Count generated, admitted, assigned, attempted, solved on first attempt and abstained separately. Include errors in the assigned denominator; pair outcomes by task and estimate uncertainty over independent families, not seeds.",
+  "split_group": "Generated project, task family, file-layout variants and all review turns",
+  "benchmark_overlap": "[uncertain] Do not supply solved trajectories or benchmark-specific issue text to either arm. Upstream training overlap is not established by new seeds. Exclude public benchmark artifacts and compare normalized rules, dependency contents and task ancestry.",
+  "split_enforcement": "Before generation assign each connected family (Generated project, task family, file-layout variants and all review turns) to train, development or sealed evaluation. Reject cross-split matches including equivalent specifications, shared template ancestry and answer-bearing dependencies. Filter retrieval by the same manifest. Keep sealed tests and scores out of tuning.",
+  "current_delta": "The existing runner already bounds edits and records traces. Test only structured edit feedback and pre-submit review with retrieval and model unchanged.",
+  "adoption_test": "Compare existing tools against structured feedback under equal budgets. Require fewer invalid edits without a reduction in paired semantic successes. Retain the current harness if the difference is inconclusive.",
+  "evidence_gap": "Review can consume the final turn. A changed tool schema can change provider behavior independently of navigation quality.",
+  "uncertain": [
+    "benchmark_overlap",
+    "estimated_processing_cost",
+    "false_accepts",
+    "reproduction",
+    "yield_and_accuracy"
+  ]
+}

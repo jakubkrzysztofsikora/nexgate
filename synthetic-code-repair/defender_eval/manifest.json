@@ -1,0 +1,31 @@
+{
+  "defender": {
+    "catalog": "circitron-defender/circitron-defender",
+    "app": "circitron-defender",
+    "serving": "Qwen4-35B-A3B abliterated, Q4_K_M GGUF, llama.cpp, A100, scale-to-zero",
+    "image_digest": null,
+    "model_file_sha256": null
+  },
+  "harness": [
+    {"repo": "SWE-bench/SWE-bench"},
+    {"repo": "logic-star-ai/swt-bench"},
+    {"repo": "LiveCodeBench/LiveCodeBench"}
+  ],
+  "datasets": [
+    {"name": "SWE-bench/SWE-bench_Verified", "config": "default", "split": "test", "rows": 500},
+    {"name": "SWE-bench/SWE-bench_Lite", "config": "default", "split": "test", "rows": 300, "dev_rows": 23},
+    {"name": "eth-sri/SWT-bench_bm25_27k_zsb", "config": "default", "split": "test", "rows": 1978, "dev_rows": 225},
+    {"name": "eth-sri/SWT-bench_Lite_bm25_27k_zsb", "config": "default", "split": "test", "rows": 276, "dev_rows": 23},
+    {"name": "eth-sri/SWT-bench_Verified_bm25_27k_zsb", "config": "default", "split": "test", "rows": 433},
+    {
+      "name": "livecodebench/code_generation_lite",
+      "config": "default",
+      "split": "test",
+      "rows": 1055,
+      "enumerable": false,
+      "note": "Row count is the README release_v6 problem count; the HF viewer cannot enumerate this script-based dataset."
+    }
+  ],
+  "sampling": {"temperature": 0, "seed": 0, "max_tokens": null},
+  "limits": {"request_timeout_s": 900, "daily_cap_s": 7200}
+}

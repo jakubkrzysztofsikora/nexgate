@@ -1,0 +1,40 @@
+{
+  "source_id": "data",
+  "public_url": "https://hypothesis.readthedocs.io/en/latest/stateful.html",
+  "record_version": "HypothesisWorks/hypothesis@37cfe93d1514402bfe6126573fc9138247489ff4; sqlancer/sqlancer@a513c87781ed879e5aae6bc78f8b6c6056bd7a99",
+  "license_or_usage_terms": "Hypothesis MPL-2.0: https://github.com/HypothesisWorks/hypothesis/blob/37cfe93d1514402bfe6126573fc9138247489ff4/LICENSE.txt. MIT for sqlancer/sqlancer code (https://api.github.com/repos/sqlancer/sqlancer). Not a license for external datasets, models or dependencies.",
+  "evidence_confidence": "Primary documentation or code supports the upstream mechanism. The proposed adapter and its local effects are untested.",
+  "primary_evidence": [
+    "https://hypothesis.readthedocs.io/en/latest/stateful.html rule-based state machines and Bundle reuse across operations.",
+    "https://github.com/sqlancer/sqlancer/blob/a513c87781ed879e5aae6bc78f8b6c6056bd7a99/src/sqlancer/common/oracle/TLPWhereOracle.java compares the original query with predicate, negation and IS NULL variants.",
+    "https://github.com/sqlancer/sqlancer distinguishes TLP and NoREC; do not confuse the two oracles."
+  ],
+  "eligibility": "Reusable data checker. Borrow SQLancer’s three-way partition relation, not a database bug-finding campaign.",
+  "synthetic_provenance": "Generate a typed table schema, inserts and updates, duplicate rows, NULLs and deterministic query specifications. Save actual statements, input order, DB settings and shrunk examples.",
+  "human_dependencies": "Engineers define bag semantics, comparators and valid transitions once. Generate values, predicates and expected rows without historical SQL fixtures or hand labeling.",
+  "oracle_independence": "An independent evaluator computes the multiset. For pure, row-local predicates the unfiltered bag equals the bag union of true, false and unknown partitions. Internal consistency alone can miss the same wrong filter on every path.",
+  "task_construction": "Restrict to deterministic projections without limits or aggregation. Mutate a nullable predicate and deduplication in separate files. Require distinct inputs witnessing dropped unknowns and lost multiplicity.",
+  "agent_loop": "Build rule sequences with reusable generated row IDs and reset state per sequence. Compare projected rows at each checkpoint. Freeze traces before candidate attempts and minimize failures separately.",
+  "model_and_reward": "No LLM required. Compare typed multisets, not sorted display strings. Require both the reference comparison and the independent partition check; a timeout or unsupported query cannot pass.",
+  "tool_permission_scope": "Proposed boundary: solver gets the generated issue, broken tree, approved dependencies and visible checks only. Replay a source-only patch in a clean isolated guest. Keep the evaluator, reference, hidden cases and network outside solver reach.",
+  "stack_fit": "Python drives data operations; SQLancer documents DBMS testing, not application correctness. .NET and Vue require API adapters; Bicep is out of scope. Specify dialect, collation, numeric precision and NULL rules.",
+  "reproduction": "Proposed replay, not run: Run pytest on the generated state machine in a disposable local database image, replay saved statements and compare reference rows with the original and the three partitions. Use UNION ALL and stable multiset encoding. [uncertain] No verified end-to-end runtime image digest. Pin it, dependency hashes, generator revision, seed, concrete cases and expected-output digest before execution.",
+  "estimated_processing_cost": "[uncertain] Four query results per eligible partition check plus reference work. Bound table size, trace length and shrinking. No local measurements. Record CPU time, model tokens, elapsed time and storage per admitted family, including rejected proposals.",
+  "regression_evidence": "A duplicate nullable row distinguishes set from bag comparison. Preserve the first mismatching operation, expected multiplicities, recovered behavior and unchanged paths.",
+  "negative_controls": "Reject missing unknown partition, implicit DISTINCT, visible-ID special case, partial repair, skipped checks and grader edits. Accept reordered rows only when order is unspecified.",
+  "false_accepts": "[uncertain] No local trials. Per stack and family report accepted known-wrong patches for Hypothesis and SQLancer / all independently witnessed wrong controls and rejected valid alternatives / all known-valid controls. Record missing, unstable and invalid runs separately; block on any such outcome or misclassification.",
+  "yield_and_accuracy": "[uncertain] Count valid queries separately from skipped dialect features, invalid transitions and discarded traces. No local pass rate. Count generated, admitted, assigned, attempted, solved on first attempt and abstained separately. Include errors in the assigned denominator; pair outcomes by task and estimate uncertainty over independent families, not seeds.",
+  "split_group": "Equivalent relational algebra tree, state graph, schema and shrunk traces",
+  "benchmark_overlap": "[uncertain] Public example databases and SQLancer reproduction logs must stay out of proposed instances. Upstream training overlap is not established by new seeds. Exclude public benchmark artifacts and compare normalized rules, dependency contents and task ancestry.",
+  "split_enforcement": "Before generation assign each connected family (Equivalent relational algebra tree, state graph, schema and shrunk traces) to train, development or sealed evaluation. Reject cross-split matches including equivalent specifications, shared template ancestry and answer-bearing dependencies. Filter retrieval by the same manifest. Keep sealed tests and scores out of tuning.",
+  "current_delta": "Adds semantic row-level evidence beyond successful execution. Keep retrieval, Bifrost, patch constraints and comparison arms unchanged.",
+  "adoption_test": "Use one generated table with duplicates, NULLs and a false branch. Show that a consistently wrong implementation can pass partition checks but fail the reference. Retain both checks only as synthetic evidence.",
+  "evidence_gap": "Finite bags cannot cover every dialect, transaction interleaving or external side effect.",
+  "uncertain": [
+    "benchmark_overlap",
+    "estimated_processing_cost",
+    "false_accepts",
+    "reproduction",
+    "yield_and_accuracy"
+  ]
+}

@@ -1,0 +1,14 @@
+  "dataset": "livecodebench/code_generation_lite",
+  "dataset_revision": "0fe84c3912ea0c4d4a78037083943e8f0c4dd505",
+  "harness_commit": "28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24",
+  "score": {
+    "pass@1": 0.6666666666666666,
+    "solved": 10,
+    "problems": 15,
+    "by_difficulty": {
+      "easy": {"solved": 7, "problems": 7, "pass@1": 1.0},
+      "medium": {"solved": 2, "problems": 4, "pass@1": 0.5},
+      "hard": {"solved": 1, "problems": 4, "pass@1": 0.25}
+    }
+  },
+  "notes": "HTTPS tunnelled through an allowlisted host on port 8443 because the VM IP is not on the ACA ingress allowlist. Ledger total includes one 403-rejected reservation and one pre-fix generation pass that emitted fenced markdown instead of extracted code; this run-meta covers the corrected pass (102.167s warm total).",

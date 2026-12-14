@@ -1,0 +1,88 @@
+fields:
+  provenance:
+    - name: source_id
+      description: Stable outline source identifier.
+      detail_level: brief
+    - name: public_url
+      description: Publicly accessible canonical reference when available.
+      detail_level: brief
+    - name: record_version
+      description: "Page, API, schema, release, or document version."
+      detail_level: moderate
+    - name: license_or_usage_terms
+      description: Applicable source license or documented usage constraints.
+      detail_level: detailed
+    - name: evidence_confidence
+      description: Confidence in the extracted claim and its supporting evidence.
+      detail_level: moderate
+    - name: primary_evidence
+      description: "Link exact code, paper section or model card per important claim. Distinguish available implementation, paper-only claims and proposed adaptations."
+      detail_level: detailed
+  supervision:
+    - name: eligibility
+      description: "Classify as generator candidate, reusable component or excluded label source. Justify against the fully synthetic rule."
+      detail_level: moderate
+    - name: synthetic_provenance
+      description: "Generator model, prompt, version, seed, parent examples, validation, and reviewer state."
+      detail_level: detailed
+    - name: human_dependencies
+      description: "Trace project, specification, issue, expected values, tests, ranking and filtering back to their origins. Distinguish reusable engineering work, upstream model data and per-case labels."
+      detail_level: detailed
+    - name: oracle_independence
+      description: "Explain how truth is computed before solving. Identify shared generator code, common model errors, hidden inputs, access boundaries and disagreements."
+      detail_level: detailed
+    - name: task_construction
+      description: "Describe executable reference, issue production, defect injection, counterexample generation and automatic rejection of ambiguous or equivalent mutations."
+      detail_level: detailed
+  implementation:
+    - name: agent_loop
+      description: "Detail retrieval, actions, tool responses, edit limits, visible feedback, retry budget, patch selection and trajectory format."
+      detail_level: detailed
+    - name: model_and_reward
+      description: "Identify exact model and runtime, tool format, training signal, proposal versus verification roles, and whether an execution reward can be reproduced."
+      detail_level: detailed
+    - name: tool_permission_scope
+      description: "Repositories, branches, systems, and operations each tool may access."
+      detail_level: detailed
+    - name: stack_fit
+      description: "For .NET, Vue/TypeScript, infrastructure and data, distinguish demonstrated support from a proposed adapter. Specify what a passing check cannot prove."
+      detail_level: detailed
+    - name: reproduction
+      description: "Give pinned inputs, runtime image, seeds, commands and deterministic replay procedure. Do not execute research subjects."
+      detail_level: detailed
+    - name: estimated_processing_cost
+      description: "Approximate effort, storage, or compute required for processing."
+      detail_level: moderate
+  evaluation:
+    - name: regression_evidence
+      description: Test or operational evidence that demonstrates the fix and guards recurrence.
+      detail_level: detailed
+    - name: negative_controls
+      description: "Specify known-wrong but buildable patches, visible-example overfit, partial repairs, grader tampering and valid alternative solutions. Define expected outcomes before scoring."
+      detail_level: detailed
+    - name: false_accepts
+      description: "Report accepted known-wrong controls / all valid wrong controls by family and stack. Also report valid repairs rejected. Separate missing, flaky and inconclusive results."
+      detail_level: detailed
+    - name: yield_and_accuracy
+      description: "Separate generated, admitted and attempted tasks. Report first-attempt passes over all assigned tasks, errors and abstentions. Include family count, paired differences and uncertainty."
+      detail_level: detailed
+    - name: split_group
+      description: Entity grouping that must remain within one dataset partition.
+      detail_level: detailed
+    - name: benchmark_overlap
+      description: "Known overlap with existing benchmark prompts, answers, or public data."
+      detail_level: detailed
+    - name: split_enforcement
+      description: "Describe train, development and sealed family reservation before generation. Include common templates, reference ancestry, equivalent specs, retrieval and dependency visibility."
+      detail_level: detailed
+  decision:
+    - name: current_delta
+      description: "Compare with existing restricted runner, model transport, evidence retrieval, fixture replay and matched model arms. Identify which missing evidence this method actually supplies."
+      detail_level: detailed
+    - name: adoption_test
+      description: "State smallest discriminating test, baseline, acceptance and rejection conditions, and remaining transfer limitations. Separate synthetic development from historical qualification."
+      detail_level: detailed
+    - name: evidence_gap
+      description: Missing evidence that prevents a confident conclusion or example.
+      detail_level: moderate
+uncertain: []

@@ -1,0 +1,179 @@
+topic: Agentic coding harnesses and coding LLM implementations for fully synthetic repair qualification without human labeling or historical human test labels
+topic_slug: synthetic-code-repair
+created: 2026-12-13
+time_range: unlimited
+goal: "Find the smallest change that lets Circitron Code measure repair quality automatically. Compare supervision, harness and model effects separately."
+scope:
+  allowed: "Public research only. For proposed experiments generate every project, requirement, defect, input, expected result and scoring rule instance automatically. Reusable tooling and general semantics require engineering, not per-case labeling."
+  excluded: "No historical tests, merged fixes, hand-labeled examples, private case material, model votes as ground truth or manual selection of passing cases. Excluded sources are comparisons only. Do not infer that upstream model pretraining is human-free."
+  execution_boundary: "Research configuration only. No private retrieval, inference, training, provisioning or release. Return one flat record per item; mark unsupported claims uncertain."
+baseline:
+  observed: "Historical repairs: 0/40 admitted, four single-implementation-file candidates in scope. Independent expectations, family exclusions and workspace closure remain unresolved. This is not a measured model failure rate."
+  reuse: "Retain the bounded runner, Bifrost transport, evidence retrieval, trace records and matched comparison design. The 12 existing synthetic fixtures are plumbing examples, not a held-out sample."
+  constraint: "The current offline study expects 40 repairs and 20 questions. Use a distinct synthetic study identifier, pack and results. Do not fill the historical cohort, bypass its checks or count generated questions as product knowledge."
+  local_evidence:
+    - circitron-code/evaluation/arms.py
+    - circitron-code/policies/experiment.json
+    - circitron-code/circit_code/runner.py
+    - circitron-code/fixtures/synthetic/
+    - circitron-code-runtime/qualification/89770ffef752e8e58c2f6d03f2df2f31f2cfdcd6b6e969368cbb837dd1e569e9/report.md
+recommendation:
+  status: Proposed design; no measured synthetic results.
+  priority: Start with an executable specification and independent evaluator. Add generated project variety second. Compare untuned solvers before considering training.
+  example: "Generate an inclusive amount threshold and a status rule. Render a complete issue from the rules. Emit an implementation, change >= to >, and require a witness at equality. Grade unseen amounts and statuses with the interpreter. Reject a patch hardcoding the visible example; accept an equivalent expression."
+  tradeoff: Formal rules provide repeatable labels for bounded behavior but narrow realism. Generated repositories increase variety but generated tests can share the implementation’s misunderstanding. Neither demonstrates private product competence.
+proposed_experiment:
+  reserve: "Before examples exist, reserve disjoint specification families, project templates and reference ancestry across training, development and sealed evaluation. Group isomorphic variants across languages. Reject overlap or insufficient distinct families."
+  construct: Use separate code paths for a bounded reference interpreter and target emitters. Cross-check small domains by exhaustive enumeration against a second semantics implementation. Reject disagreement automatically. Generate a complete solver-facing contract without disclosing the reference.
+  admit: "Require reproducible clean builds, a passing clean implementation, a compiling defective variant with a specific semantic failure, unaffected passing checks and a passing restored version. Reject equivalent, ambiguous, flaky or build-only failures. Log every exclusion."
+  isolate: "Only generated broken files, issue, permitted dependencies and visible checks enter the solver workspace. Exclude history, reference, seeds, grader and hidden tests. Apply source-only patches to fresh snapshots. Run sealed checks outside solver control without feeding back scores."
+  challenge: "Before inference, require every known-wrong diagnostic patch rejected and every known-valid alternative accepted. Include partial multi-file repairs, hardcoded examples, changed tests and a valid non-reference repair. Stop on any escape, missing result or unstable verdict. Zero observed escapes is not proof of zero risk."
+  pilot: "Start with one multi-file family per stack as a grader smoke test. If controls pass, target ten distinct development families per stack, including multi-file repairs. Keep blind families separate. Report shortfalls rather than padding with seed variants."
+  questions: "Optional synthetic analog only: generate a frozen fact graph and evidence documents. Require citations for uniquely entailed answers; remove or contradict decisive facts to require abstention. Mirror three supported and two unsupported in each of four areas. Never substitute for real product questions."
+  compare: "A: parent alone. B: parent plus evidence. C: parent plus evidence and tools. D: stock with the same evidence and tools. E: specialist with the same evidence and tools. Freeze runtime pins, budgets and first-attempt scoring. Rotate order. Compare B−A, C−B and D/E versus C. Test different agent loops separately with the same model."
+  measure: "Publish generation yield, false accept and false reject counts, paired first-attempt outcomes by family and stack, timeouts, latency, tokens and cost per accepted repair. Count failures in the assigned denominator. Use family-level uncertainty. Never select on sealed performance."
+  decision: "Retain the simpler configuration unless paired development evidence supports the added complexity. No automatic promotion, training or extrapolation to historical tasks."
+items:
+  - id: spec-first
+    name: DeepCoder and procedural Reasoning Gym generators
+    category: generation
+    why: "Generate a typed rule tree and inputs. Compute results with a small interpreter, not the implementation being repaired. Neither project supplies a ready four-stack repair benchmark."
+    sources:
+      - https://arxiv.org/abs/1611.01989
+      - https://github.com/open-thought/reasoning-gym
+  - id: swe-playground
+    name: SWE-Playground
+    category: generation
+    why: Closest repository generator. Separate agents produce tests and implementations from proposed projects. Use for varied scaffolds; test agreement can still encode a shared mistake.
+    sources:
+      - https://github.com/neulab/SWE-Playground
+      - https://arxiv.org/html/2512.12216
+  - id: absolute-zero
+    name: Absolute Zero Reasoner
+    category: generation
+    why: "Adapt propose, execute and solve to validate generated inputs. Contrast deterministic Python execution with multi-file project behavior; do not treat learnability as correctness."
+    sources:
+      - https://github.com/LeapLabTHU/Absolute-Zero-Reasoner
+  - id: self-play-swe
+    name: Self-play SWE-RL
+    category: generation
+    why: Compare automatic bug injection with solver repair. Inspect test weakening and restoration in the paper. Restrict any adaptation to generated repositories and generated tests only.
+    sources:
+      - https://arxiv.org/html/2512.18552v3
+  - id: fscheck
+    name: FsCheck for .NET
+    category: oracle
+    why: Generate event streams from executable rules and shrink mismatches. Property generation must come from the specification; FsCheck normally expects supplied properties.
+    sources:
+      - https://github.com/fscheck/FsCheck
+  - id: fast-check
+    name: fast-check for Vue and TypeScript
+    category: oracle
+    why: "Compare state transitions with an independent model. Include reordered async completions and user-visible output, not merely internal state."
+    sources:
+      - https://fast-check.dev/docs/advanced/model-based-testing/
+  - id: infra
+    name: Bicep compilation and Open Policy Agent
+    category: oracle
+    why: Generate desired resource graphs and parameters. Check compiled ARM output against independently derived policy decisions. Restrict expressions to a supported subset; compilation cannot prove deployment behavior.
+    sources:
+      - https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/bicep-cli
+      - https://www.openpolicyagent.org/docs/policy-testing
+  - id: data
+    name: Hypothesis and SQLancer
+    category: oracle
+    why: Compare generated data operations against a small reference evaluator. Add metamorphic relations such as partitioning with NULL values. Relations alone cannot specify every expected result.
+    sources:
+      - https://hypothesis.readthedocs.io/en/latest/stateful.html
+      - https://github.com/sqlancer/sqlancer
+  - id: mutation
+    name: Stryker mutation testing
+    category: oracle
+    why: Use held-out mutation operators to challenge grading. Count only known-wrong controls with a concrete behavioral witness; a surviving mutant can be equivalent.
+    sources:
+      - https://stryker-mutator.io/docs/
+  - id: evosuite
+    name: EvoSuite
+    category: oracle
+    why: Assess generated regression assertions as coverage aids. Capturing behavior of the broken version would freeze the bug. Separate Java evidence from portability claims.
+    sources:
+      - https://www.evosuite.org/
+  - id: swe-agent
+    name: SWE-agent
+    category: harness
+    why: Compare its agent-computer interface with bounded retrieval and edit operations. Evaluate navigation and edit failures separately from correctness.
+    sources:
+      - https://github.com/SWE-agent/SWE-agent
+  - id: mini-swe-agent
+    name: mini-SWE-agent
+    category: harness
+    why: "Use linear message histories as a minimal trace baseline. Retain the restricted tool interface, not unrestricted shell access."
+    sources:
+      - https://mini-swe-agent.com/latest/
+  - id: openhands
+    name: OpenHands
+    category: harness
+    why: Study sandbox and trajectory boundaries. Compare solver-visible state with a separate immutable grading environment. Neither sandboxing nor more tool calls supplies truth.
+    sources:
+      - https://github.com/OpenHands/OpenHands
+  - id: agentless
+    name: Agentless
+    category: harness
+    why: "Contrast staged localization, repair and validation with an iterative agent under identical budgets. Do not select candidates using hidden scores."
+    sources:
+      - https://github.com/OpenAutoCoder/Agentless
+  - id: qwen3-coder
+    name: Qwen3-Coder 30B-A3B Instruct
+    category: model
+    why: Evaluate function-call formatting and tool reliability as a specialist comparator. Published scores are not local evidence.
+    sources:
+      - https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct
+  - id: qwen3-coder-next
+    name: Qwen3-Coder-Next
+    category: model
+    why: "Separate the report’s mined PRs from task synthesis and runnable environments. Reuse execution ideas, not mixed-origin labels."
+    sources:
+      - https://arxiv.org/html/2603.00729
+  - id: deepseek-coder-v2
+    name: DeepSeek-Coder-V2
+    category: model
+    why: Contrast code pretraining with agent-specific post-training. Check template and runner compatibility before considering a matched comparison.
+    sources:
+      - https://github.com/deepseek-ai/DeepSeek-Coder-V2
+  - id: swe-gym
+    name: SWE-Gym and OpenHands training
+    category: training-reference
+    why: "Study rollout filtering and verifier training. Historical repository supervision is excluded. A learned verifier may rank attempts, never certify them."
+    sources:
+      - https://github.com/SWE-Gym/SWE-Gym
+      - https://github.com/SWE-Gym/SWE-Gym/blob/main/docs/OpenHands.md
+  - id: swe-bench
+    name: SWE-bench and SWE-bench Multilingual
+    category: excluded-label-source
+    why: "Borrow isolated patch replay and coverage accounting. Exclude real issues, resolving pull requests and historical tests as supervision."
+    sources:
+      - https://www.swebench.com/SWE-bench/guides/evaluation/
+      - https://www.swebench.com/multilingual.html
+  - id: swe-smith
+    name: SWE-smith
+    category: excluded-label-source
+    why: Reproduce the idea of breaking a green repository only on synthetic projects. Published construction requires failures of existing tests.
+    sources:
+      - https://arxiv.org/html/2504.21798
+      - https://github.com/SWE-bench/SWE-smith
+  - id: swt-bench
+    name: SWT-Bench
+    category: excluded-label-source
+    why: Borrow the requirement that a test discriminate broken and repaired states. Replace historical gold changes with independently verified generated variants.
+    sources:
+      - https://github.com/logic-star-ai/swt-bench
+  - id: livecodebench
+    name: LiveCodeBench and temporal splits
+    category: split-reference
+    why: Borrow versioned time windows as an additional check. Exclude contest labels. Later timestamps or different seeds do not separate sibling tasks.
+    sources:
+      - https://github.com/LiveCodeBench/LiveCodeBench
+execution:
+  batch_size: 3
+  items_per_agent: 2
+  output_dir: ./results

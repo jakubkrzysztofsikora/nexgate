@@ -1,0 +1,41 @@
+{
+  "source_id": "fast-check",
+  "public_url": "https://fast-check.dev/docs/advanced/model-based-testing/",
+  "record_version": "dubzzz/fast-check@3ce776d59520d4c1d4a4b368219ccd8cd5bf6acc; fast-check model-based testing and scheduler guides",
+  "license_or_usage_terms": "MIT for dubzzz/fast-check code (https://api.github.com/repos/dubzzz/fast-check). Not a license for external datasets, models or dependencies.",
+  "evidence_confidence": "High for command and scheduler semantics. Vue adapter and proposed repair controls have not been run.",
+  "primary_evidence": [
+    "https://github.com/dubzzz/fast-check/blob/3ce776d59520d4c1d4a4b368219ccd8cd5bf6acc/packages/fast-check/src/check/model/ModelRunner.ts checks preconditions and runs scheduled commands through the scheduler.",
+    "https://fast-check.dev/docs/advanced/model-based-testing/ simplified model, asyncModelRun, scheduledModelRun, seed, path and replayPath.",
+    "https://fast-check.dev/docs/advanced/race-conditions/ scheduler controls the resolution of wrapped promises.",
+    "https://test-utils.vuejs.org/guide/advanced/async-suspense.html DOM updates require awaiting Vue ticks; external promises require separate handling."
+  ],
+  "eligibility": "Reusable Vue/TypeScript checker. It controls event sequences but cannot decide the intended UI behavior.",
+  "synthetic_provenance": "Generate a state graph, command instances and expected DOM projections before candidate access. Record fast-check seed, path, command replayPath, dependency versions, response order and concrete request IDs. No manual examples as labels.",
+  "human_dependencies": "Engineers implement a generic Vue mounting bridge and event grammar. The generated issue explicitly declares the conflict rule, e.g. latest request wins. No subjective screenshots or model votes.",
+  "oracle_independence": "Generate expected display states with an independent reducer over request IDs. Observe text, disabled controls and effects through the mounted surface. Do not import the subject’s reducer. Wrapping a promise controls delivery, not all side effects or real network timing.",
+  "task_construction": "Emit a composable and component. Inject stale-response and stale-error defects. Start requests A and B before releasing either. Exercise both completion orders, success and failure. Require intermediate as well as final mismatches, then shrink to a legal schedule.",
+  "agent_loop": "No solver in fast-check. Commands test preconditions and exercise the real surface. Schedule response boundaries, await Vue updates, then compare projected observations. A command that awaits completion before starting B would eliminate the race. Keep the hidden schedule out of tool feedback.",
+  "model_and_reward": "No model reward. Use strict trace agreement; fail on missing callbacks, unexpected effects, timeout or forbidden edits. Never accept merely because promises resolved.",
+  "tool_permission_scope": "Proposed boundary: solver gets the generated issue, broken tree, approved dependencies and visible checks only. Replay a source-only patch in a clean isolated guest. Keep the evaluator, reference, hidden cases and network outside solver reach. Replace external I/O with a deterministic generated response queue owned by the evaluator.",
+  "stack_fit": "Direct TypeScript support. Vue requires a mounted test surface and explicit rendering checkpoints. .NET, data and infrastructure need their own drivers. This check cannot prove browser layout, accessibility or all real concurrency behavior.",
+  "reproduction": "Proposed replay, not run: Run the locked Vitest spec with vitest run and the recorded seed/path for assert, replayPath for commands, and exact response ordering. Remount between runs. Release controlled promises deliberately and await nextTick before each DOM comparison. [uncertain] No verified end-to-end runtime image digest. Pin it, dependency hashes, generator revision, seed, concrete cases and expected-output digest before execution.",
+  "estimated_processing_cost": "[uncertain] Two overlapping requests have two completion orders per outcome combination. Bound trace length before exploring larger schedules; include mounting and shrink cost. No local measurements. Record CPU time, model tokens, elapsed time and storage per admitted family, including rejected proposals.",
+  "regression_evidence": "Persist commands actually executed, order of request creation and completion, DOM projections after each transition and minimized traces. Require deterministic replay in both orders on clean, defective and repaired trees.",
+  "negative_controls": "Reject completion-order wins, hiding the loading state permanently, updating data but not error state, special casing A/B and editing the scheduler. Accept cancellation or version guards if both meet every specified observation.",
+  "false_accepts": "[uncertain] No local trials. Per stack and family report accepted known-wrong asynchronous patches / all independently witnessed wrong controls and rejected valid alternatives / all known-valid controls. Record missing, unstable and invalid runs separately; block on any such outcome or misclassification.",
+  "yield_and_accuracy": "[uncertain] Count distinct reachable schedules and skipped preconditions. Never count schedules as independent repairs. No local pass rate. Count generated, admitted, assigned, attempted, solved on first attempt and abstained separately. Include errors in the assigned denominator; pair outcomes by task and estimate uncertainty over independent families, not seeds.",
+  "split_group": "Canonical UI state machine, async dependency graph, view template and equivalent schedules.",
+  "benchmark_overlap": "[uncertain] Common latest-request idioms are public. Use generated graph families rather than copied examples. Upstream training overlap is not established by new seeds. Exclude public benchmark artifacts and compare normalized rules, dependency contents and task ancestry.",
+  "split_enforcement": "Before generation assign each connected family (state machine and schedule-equivalence classes) to train, development or sealed evaluation. Reject cross-split matches including equivalent specifications, shared template ancestry and answer-bearing dependencies. Filter retrieval by the same manifest. Keep sealed tests and scores out of tuning.",
+  "current_delta": "Adds deterministic race coverage to restricted fixture replay. Keep the existing model, Bifrost, retrieval and patch limits fixed. Visible examples alone can pass despite stale hidden responses.",
+  "adoption_test": "Compare sequential examples with both completion orders. Require detection of stale success and stale error plus a passing alternative fix. Stop if scheduling serializes the requests or if replay diverges. Synthetic evidence only.",
+  "evidence_gap": "Unwrapped timers and native browser tasks are outside the controlled scheduler. Coverage depends on the specified projection and permissible interleavings.",
+  "uncertain": [
+    "benchmark_overlap",
+    "estimated_processing_cost",
+    "false_accepts",
+    "reproduction",
+    "yield_and_accuracy"
+  ]
+}
