@@ -12,7 +12,11 @@ routing; call them by explicit alias if you deliberately accept the terms.
 Do not add credentials to this file.
 
 `qwen4-35b` and `circitron-defender` take OpenAI-compatible base URLs
-including `/v1`. Supply both variables listed for each optional route.
+including `/v1`. Supply both variables listed for each of those routes.
+For `mistral5-nano-lamq`, set only `NEXGATE_MISTRAL5_LAMQ_API_BASE`
+(e.g. `http://127.0.0.1:8099/v1`). Use a 163,840-token server context
+to allow 131,072 input tokens, 16,384 output tokens and 16,384 tokens
+for server-side prompts and tools.
 The Rust renderer carries over function-calling support, not LiteLLM's
 `supports_tool_choice` or `supports_parallel_function_calling` hints.
 The per-route `timeout` and `num_retries` settings apply only to LiteLLM.
@@ -178,6 +182,7 @@ and proves gateway transport, not a live research provider's answer quality.
 | `qwen38-heretic-lit` | `NEXGATE_QWEN38_HERETIC_LIT_API_BASE`, `NEXGATE_QWEN36_API_KEY` |
 | `qwen38-heretic-rp` | `NEXGATE_QWEN38_HERETIC_RP_API_BASE`, `NEXGATE_QWEN38_HERETIC_RP_API_KEY` |
 | `qwen4-35b` | `NEXGATE_QWEN4_MODAL_API_BASE`, `NEXGATE_QWEN36_API_KEY` |
+| `mistral5-nano-lamq` | `NEXGATE_MISTRAL5_LAMQ_API_BASE` |
 | `circitron-defender` | `NEXGATE_DEFENDER_API_BASE`, `DEFENDER_API_KEY` |
 | `llm-422-sink` | `NEXGATE_422_SINK_API_BASE` |
 | `nvidia/deepseek-v4-pro` | `NEXGATE_NVIDIA_DEEPSEEK_V4_PRO_API_BASE`, `NVIDIA_API_KEY` |

@@ -937,6 +937,22 @@ model_list:
     supports_tool_choice: true
     supports_parallel_function_calling: true
     disable_background_health_check: true
+- model_name: mistral5-nano-lamq
+  litellm_params:
+    model: openai/mistral5-nano-lamq
+    api_base: os.environ/NEXGATE_MISTRAL5_LAMQ_API_BASE
+    api_key: sk-noop
+    drop_params: true
+    max_tokens: 16384
+    timeout: 1800
+    num_retries: 0
+  model_info:
+    context_window: 131072
+    supports_reasoning: true
+    supports_function_calling: true
+    supports_tool_choice: true
+    supports_parallel_function_calling: false
+    disable_background_health_check: true
 - model_name: circitron-defender
   litellm_params:
     model: openai/circitron-defender
